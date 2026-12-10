@@ -1,6 +1,6 @@
 /*
  * Sestavi nahratelny Shopify motiv: vezme cistou Dawn, prida nase sekce,
- * styly a fotky, prepne motiv do tmave palety a zabali to do platneho zipu.
+ * styly a fotky, prepne motiv do svetle palety a zabali to do platneho zipu.
  *
  * Pouziti:
  *   node shopify/tools/build-theme.js <slozka-s-dawn> <vystup.zip>
@@ -108,34 +108,34 @@ if (!layout.includes("offside-global.css")) {
   console.log("theme.liquid: styly uz pripojeny");
 }
 
-/* ---------- 5. Tmava paleta motivu ---------- */
+/* ---------- 5. Svetla paleta motivu ---------- */
 
 const sdPath = path.join(DAWN, "config", "settings_data.json");
 const sd = JSON.parse(fs.readFileSync(sdPath, "utf8"));
 const preset = sd.presets[sd.current];
 
-const tmave = {
-  background: "#050505",
+const svetle = {
+  background: "#FFFFFF",
   background_gradient: "",
-  text: "#FFFFFF",
-  button: "#EC0016",
+  text: "#1C2733",
+  button: "#2866CC",
   button_label: "#FFFFFF",
-  secondary_button_label: "#FFFFFF",
-  shadow: "#000000",
+  secondary_button_label: "#1C2733",
+  shadow: "#122646",
 };
 for (const klic of Object.keys(preset.color_schemes)) {
   preset.color_schemes[klic].settings = Object.assign(
     {},
     preset.color_schemes[klic].settings,
-    tmave,
+    svetle,
   );
 }
-preset.page_width = 1400;
+preset.page_width = 1240;
 preset.buttons_radius = 40;
 preset.buttons_border_thickness = 0;
 preset.card_color_scheme = preset.card_color_scheme || "scheme-1";
 fs.writeFileSync(sdPath, JSON.stringify(sd, null, 2) + "\n");
-console.log("paleta: " + Object.keys(preset.color_schemes).length + " schemat na tmavou");
+console.log("paleta: " + Object.keys(preset.color_schemes).length + " schemat na svetlou");
 
 /* ---------- 6. Cestina jako vychozi jazyk motivu ---------- */
 

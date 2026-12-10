@@ -6,7 +6,7 @@
 
 {{ 'offside.css' | asset_url | stylesheet_tag }}
 
-<section class="os os-section" style="--os-accent: {{ section.settings.accent }};">
+<section class="os os-section" style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %};">
   <div class="os__wrap os-stranka">
     {%- if section.settings.eyebrow != blank -%}
       <p class="os-stranka__stitek">{{ section.settings.eyebrow }}</p>
@@ -25,7 +25,7 @@
   "class": "offside-section",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Štítek nad nadpisem" },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" }
   ]
 }
 {% endschema %}

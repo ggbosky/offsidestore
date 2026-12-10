@@ -11,7 +11,7 @@
 
 {{ 'offside.css' | asset_url | stylesheet_tag }}
 
-<section class="os os-section" id="os-zbozi" style="--os-accent: {{ section.settings.accent }}; --os-cols: {{ section.settings.columns }};">
+<section class="os os-section" id="os-zbozi" style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %}; --os-cols: {{ section.settings.columns }};">
   <div class="os__wrap">
     {%- assign nadpis = section.settings.heading -%}
     {%- if nadpis == blank -%}
@@ -121,7 +121,7 @@
     { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Sloupců na počítači", "default": 4 },
     { "type": "text", "id": "button_label", "label": "Text tlačítka", "default": "Vytvořit vlastní" },
     { "type": "url", "id": "button_link", "label": "Odkaz tlačítka" },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" }
   ]
 }
 {% endschema %}

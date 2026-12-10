@@ -7,10 +7,11 @@
 
 <section
   class="os os-section os-cta"
-  style="--os-accent: {{ section.settings.accent }}; --os-on-accent: {{ section.settings.accent_text }};"
+  style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %}; --os-on-accent: {{ section.settings.accent_text }};"
 >
   <div class="os__wrap" style="max-width: 1100px">
-    <h2 class="os__display" style="font-size: clamp(2.6rem, 13vw, 7rem); line-height: 0.86">
+    {%- if section.settings.eyebrow != blank -%}<p class="os__stitek">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="os__display os__h2 os-cta__nadpis">
       {%- if section.settings.heading_1 != blank -%}
         <span style="display:block">{{ section.settings.heading_1 }}</span>
       {%- endif -%}
@@ -46,6 +47,13 @@
   "tag": "section",
   "class": "offside-section",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Štítek nad nadpisem",
+      "info": "Malý modrý text velkými písmeny. Prázdné = nezobrazí se.",
+      "default": "OffsideStore"
+    },
     {
       "type": "text",
       "id": "heading_1",
@@ -89,7 +97,7 @@
       "type": "color",
       "id": "accent",
       "label": "Akcentní barva",
-      "default": "#ec0016"
+      "default": "#2866cc"
     },
     {
       "type": "color",

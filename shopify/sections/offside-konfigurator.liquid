@@ -63,9 +63,10 @@
   class="os os-section"
   id="os-konfigurator"
   data-os-konfigurator
-  style="--os-accent: {{ section.settings.accent }}; --os-on-accent: {{ section.settings.accent_text }};"
+  style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %}; --os-on-accent: {{ section.settings.accent_text }};"
 >
   <div class="os__wrap">
+    {%- if section.settings.eyebrow != blank -%}<p class="os__stitek">{{ section.settings.eyebrow }}</p>{%- endif -%}
     {%- if section.settings.heading != blank -%}
       <h2 class="os__display os__h2">{{ section.settings.heading }}</h2>
     {%- endif -%}
@@ -103,7 +104,7 @@
                   <stop offset="100%" stop-color="#16161a" />
                 </linearGradient>
               </defs>
-              <ellipse cx="440" cy="250" rx="318" ry="16" fill="#000" opacity="0.45" />
+              <ellipse cx="440" cy="250" rx="318" ry="16" fill="#1c2733" opacity="0.1" />
               <g data-os-prameny></g>
               <rect x="42" y="130" width="40" height="40" rx="12" fill="url(#os-kov-{{ section.id }})" stroke="#ffffff18" />
               <rect x="798" y="130" width="40" height="40" rx="12" fill="url(#os-kov-{{ section.id }})" stroke="#ffffff18" />
@@ -331,6 +332,13 @@
   "settings": [
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Štítek nad nadpisem",
+      "info": "Malý modrý text velkými písmeny. Prázdné = nezobrazí se.",
+      "default": "Náramek na míru"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Nadpis",
       "default": "Vytvoř si svůj náramek"
@@ -407,7 +415,7 @@
     { "type": "header", "content": "Barvy, když produkt nemá metafieldy" },
     { "type": "color", "id": "default_from", "label": "Přechod — začátek", "default": "#b01e28" },
     { "type": "color", "id": "default_to", "label": "Přechod — konec", "default": "#340a0e" },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" },
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" },
     { "type": "color", "id": "accent_text", "label": "Text na akcentní barvě", "default": "#ffffff" }
   ],
   "presets": [{ "name": "Offside — Konfigurátor" }]

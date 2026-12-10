@@ -1,38 +1,71 @@
 /* ==========================================================================
    OffsideStore — globalni vrstva nad Dawnem.
-   Srovnava cely motiv do cerne palety a naseho pisma, aby nase sekce
-   neplavaly mezi bilymi. Nacita se z layout/theme.liquid.
+   Srovnava cely motiv do svetle palety a naseho pisma, aby Dawn stranky
+   (kosik, vyhledavani, ucet) vypadaly stejne jako nase sekce.
+   Nacita se z layout/theme.liquid. Pisma (@font-face) jsou v offside.css.
    ========================================================================== */
 
 :root {
-  --os-ink: #050505;
-  --os-ink-soft: #0b0b0d;
-  --os-paper: #ffffff;
-  --os-accent: #ec0016;
+  --os-bg: #ffffff;
+  --os-bg-soft: #f5f8fc;
+  --os-text: #1c2733;
+  --os-text-2: #3f4b58;
+  --os-text-3: #556270;
+  --os-muted: #66727f;
+  --os-line: #e4eaf1;
+  --os-line-strong: #c9d4e1;
+  --os-blue-50: #eef4fe;
+  --os-accent: #2866cc;
   --os-on-accent: #ffffff;
-  --os-line: rgba(255, 255, 255, 0.1);
-  --os-muted: rgba(255, 255, 255, 0.55);
+  --os-font: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --os-font-display: "Barlow", "Public Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* Dawn pocita vsechny barvy z techhle promennych. */
-  --color-background: 5, 5, 5;
-  --color-foreground: 255, 255, 255;
-  --color-base-text: 255, 255, 255;
-  --color-base-background-1: 5, 5, 5;
-  --color-base-background-2: 11, 11, 13;
-  --color-shadow: 0, 0, 0;
-  --page-width: 1400px;
+  --color-background: 255, 255, 255;
+  --color-foreground: 28, 39, 51;
+  --color-base-text: 28, 39, 51;
+  --color-base-background-1: 255, 255, 255;
+  --color-base-background-2: 245, 248, 252;
+  --color-shadow: 18, 38, 70;
+  --page-width: 1240px;
+}
+
+/*
+  Dawn si barvy pocita z promennych, ktere definuje pro kazde barevne
+  schema zvlast (.color-scheme-1, .color-scheme-<id> ...). V obchode jsou
+  schemata z puvodniho tmaveho motivu nastavena na cernou a bilou, takze
+  bez tohohle by kosik, ucet a vyhledavani psaly bilym pismem na bilou.
+  Pravidlo prepise kazde schema, at je v editoru nastavene jakkoliv.
+*/
+:root,
+[class*="color-scheme-"],
+.gradient {
+  --color-background: 255, 255, 255;
+  --gradient-background: #ffffff;
+  --color-foreground: 28, 39, 51;
+  --color-background-contrast: 201, 212, 225;
+  --color-shadow: 18, 38, 70;
+  --color-button: 40, 102, 204;
+  --color-button-text: 255, 255, 255;
+  --color-secondary-button: 255, 255, 255;
+  --color-secondary-button-text: 28, 39, 51;
+  --color-link: 40, 102, 204;
+  --color-badge-foreground: 28, 39, 51;
+  --color-badge-background: 238, 244, 254;
+  --color-badge-border: 201, 212, 225;
+  --payment-terms-background-color: rgb(255, 255, 255);
 }
 
 html,
 body {
-  background: var(--os-ink);
-  color: var(--os-paper);
-  font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  background: var(--os-bg);
+  color: var(--os-text);
+  font-family: var(--os-font);
   -webkit-font-smoothing: antialiased;
 }
 
 /* Dawn renderuje kazdou sekci do .color-scheme-N s vlastnim pozadim.
-   Srovname je vsechny na cernou, at nikde neprosvita bila. */
+   Srovname je vsechny na bilou, at nikde neprosvita puvodni cerna. */
 .color-scheme-1,
 .color-scheme-2,
 .color-scheme-3,
@@ -40,9 +73,9 @@ body {
 .color-scheme-5,
 .gradient,
 .shopify-section {
-  background: var(--os-ink);
-  background-color: var(--os-ink);
-  color: var(--os-paper);
+  background: var(--os-bg);
+  background-color: var(--os-bg);
+  color: var(--os-text);
 }
 
 /* Nase sekce maji vlastni odsazeni, Dawn jim pridava svoje. */
@@ -59,10 +92,10 @@ h3,
 .h1,
 .h2,
 .h3 {
-  font-family: inherit;
-  font-weight: 900;
+  font-family: var(--os-font-display);
+  font-weight: 600;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
+  color: var(--os-text);
 }
 
 /* ---------- Formularove prvky a tlacitka Dawnu ---------- */
@@ -71,9 +104,8 @@ h3,
 .shopify-challenge__button,
 .customer button {
   border-radius: 999px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   font-size: 15px;
 }
 
@@ -85,18 +117,19 @@ h3,
 }
 
 .button--secondary {
-  background: transparent;
-  color: var(--os-paper);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  background: #ffffff;
+  color: var(--os-text);
+  box-shadow: inset 0 0 0 1px var(--os-line-strong);
 }
 
 .field__input,
 .select__select,
 .customer .field input,
 textarea {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--os-paper);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+  color: var(--os-text);
+  border-color: var(--os-line-strong);
+  border-radius: 14px;
 }
 
 /* ---------- Karty produktu v Dawnu (kolekce, vyhledavani) ---------- */
@@ -108,17 +141,17 @@ textarea {
 
 .card__heading,
 .card__heading a {
-  color: var(--os-paper);
-  text-transform: uppercase;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: var(--os-font);
+  color: var(--os-text);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .price,
 .price__regular,
 .price-item {
-  color: var(--os-paper);
-  font-weight: 800;
+  color: var(--os-text);
+  font-weight: 600;
 }
 
 /* ---------- Kosik ---------- */
@@ -128,13 +161,13 @@ textarea {
 .cart__footer,
 .cart-items,
 .drawer {
-  background: var(--os-ink-soft);
-  color: var(--os-paper);
+  background: #ffffff;
+  color: var(--os-text);
 }
 
 .cart-item__name,
 .cart-item__details a {
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 /* ---------- Odkazy ---------- */
@@ -145,7 +178,7 @@ a {
 
 .link,
 .link--text {
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 /* ---------- Oddelovace ---------- */
@@ -169,12 +202,12 @@ hr,
 /* ---------- Odsazení pod fixní hlavičkou ---------- */
 
 #MainContent {
-  padding-top: 64px;
+  padding-top: 92px;
 }
 
-/* Hero jde pod hlavičku schválně — odsazení si proto zruší. */
+/* Hero jde pod plovoucí hlavičku schválně — odsazení si proto zruší. */
 #MainContent > .shopify-section:first-child .os-hero {
-  margin-top: -64px;
+  margin-top: -92px;
 }
 
 /* Dawn si pro svou hlavičku rezervuje místo, to už nepotřebujeme. */
@@ -214,13 +247,13 @@ hr,
 }
 
 .shopify-policy__title h1 {
+  font-family: var(--os-font-display);
   margin: 0;
   font-size: clamp(2.2rem, 7vw, 3.4rem);
-  font-weight: 900;
-  line-height: 0.95;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--os-paper, #fff);
+  color: var(--os-text);
 }
 
 .shopify-policy__body {
@@ -237,7 +270,7 @@ hr,
 }
 
 .shopify-policy__body {
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: var(--os-text-2) !important;
 }
 
 .shopify-policy__body p,
@@ -258,11 +291,10 @@ hr,
 .shopify-policy__body h6 {
   margin: 40px 0 12px;
   font-family: inherit !important;
-  font-weight: 900 !important;
+  font-weight: 700 !important;
   line-height: 1.15 !important;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--os-paper, #fff) !important;
+  color: var(--os-text) !important;
 }
 
 .shopify-policy__body h1 { font-size: 1.75rem !important; }
@@ -293,17 +325,17 @@ hr,
 .shopify-policy__body strong,
 .shopify-policy__body b {
   font-weight: 700 !important;
-  color: var(--os-paper, #fff) !important;
+  color: var(--os-text) !important;
 }
 
 .shopify-policy__body a {
-  color: var(--os-paper, #fff) !important;
+  color: var(--os-text) !important;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .shopify-policy__body a:hover {
-  color: var(--os-accent, #ec0016) !important;
+  color: var(--os-accent) !important;
 }
 
 .shopify-policy__body table {
@@ -314,31 +346,29 @@ hr,
 
 .shopify-policy__body th,
 .shopify-policy__body td {
-  border: 1px solid var(--os-line, rgba(255, 255, 255, 0.12)) !important;
+  border: 1px solid var(--os-line) !important;
   padding: 10px 12px;
   text-align: left;
 }
 
 .shopify-policy__body th {
   font-weight: 700 !important;
-  color: var(--os-paper, #fff) !important;
+  color: var(--os-text) !important;
 }
 
 .shopify-policy__zpet {
   margin-top: 48px;
-  border-top: 1px solid var(--os-line, rgba(255, 255, 255, 0.12));
+  border-top: 1px solid var(--os-line);
   padding-top: 24px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .shopify-policy__zpet a {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-accent);
   text-decoration: none;
 }
 
 .shopify-policy__zpet a:hover {
-  color: var(--os-paper, #fff);
+  color: var(--os-text);
 }

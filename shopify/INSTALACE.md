@@ -154,7 +154,7 @@ na samotné stránce zásady.
 ### Vzhled stránky
 
 Text zásad se obvykle vkládá z Wordu nebo Dokumentu a nese si s sebou barvy
-písma počítané s bílým papírem — na černém pozadí pak byl text šedý na šedém.
+písma a pozadí, které se s barvami motivu nemusí potkat.
 Motiv tyhle barvy přebíjí, včetně těch zapsaných přímo ve značce, takže
 můžeš vkládat odkudkoliv a číst to půjde vždycky.
 
@@ -180,9 +180,11 @@ Pořadí sekcí na domovské stránce se dá kdykoli přetáhnout myší.
 ## Co se dá nastavit
 
 ### Offside — Hero
-Fotka na pozadí, síla ztmavení, výška sekce, tři řádky nadpisu zvlášť
-(prostřední je barevný), text, dvě tlačítka, akcentní barva. Čísla dole jsou
-bloky. Na telefonu stojí ve třech sloupcích pod akcentní linkou.
+Štítek nad nadpisem, tři řádky nadpisu zvlášť (prostřední je světle modrý),
+text, dvě tlačítka, fotka, výška modré plochy (nejvýš 760 px) a akcentní
+barva. Fotka stojí jako karta vpravo od textu, na telefonu pod ním. Čísla
+dole jsou bloky a leží v bílém pruhu s ikonkami přes spodní hranu modré
+plochy. Volba *Ztmavení fotky* ve světlém stylu nic nedělá.
 
 ### Offside — Komu fandíš
 Kolekce, počet klubů, text tlačítka, popisek pod názvem a záložní barvy pro

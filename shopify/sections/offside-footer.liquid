@@ -15,7 +15,7 @@
 
 {{ 'offside.css' | asset_url | stylesheet_tag }}
 
-<footer class="os os-paticka" style="--os-accent: {{ section.settings.accent }};">
+<footer class="os os-paticka" style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %};">
   <div class="os__wrap">
     <div class="os-paticka__vrch">
       <div class="os-paticka__znacka">
@@ -258,7 +258,7 @@
       "label": "Právní poznámka",
       "default": "Nejsme oficiálním partnerem uvedených klubů. Názvy a barvy slouží k popisu varianty produktu."
     },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" }
   ],
   "blocks": [
     {

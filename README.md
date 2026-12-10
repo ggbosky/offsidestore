@@ -74,6 +74,8 @@ Maximum je 12 znaků, tedy 398 Kč za nejdelší nápis.
 ## Design a animace
 
 - **Barvy:** černá / bílá základ, klubová barva se promítá do `--accent`.
+  (Platí pro Next.js storefront. Shopify motiv v `shopify/` je ve světlém
+  stylu: bílé pozadí, modrý akcent, písma Barlow a Public Sans.)
   Klubové dlaždice jsou zkratka přes celý obdélník na přechodu klubových barev.
   Přepnutí klubu prolne akcent přes `@property --accent` napříč celým UI.
 - **Tkaničkový efekt:** vlnící se prameny na pozadí hero sekce, při scrollu se

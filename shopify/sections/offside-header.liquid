@@ -7,7 +7,7 @@
 
 {{ 'offside.css' | asset_url | stylesheet_tag }}
 
-<header class="os os-hlavicka" data-os-hlavicka style="--os-accent: {{ section.settings.accent }};">
+<header class="os os-hlavicka" data-os-hlavicka style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %};">
   <div class="os-hlavicka__pas">
     <a class="os-znacka" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
       <svg class="os-znacka__mark" viewBox="0 0 72 100" aria-hidden="true">
@@ -104,7 +104,7 @@
       "type": "color",
       "id": "accent",
       "label": "Akcentní barva",
-      "default": "#ec0016"
+      "default": "#2866cc"
     }
   ],
   "blocks": [

@@ -6,7 +6,7 @@
 /* ---------- Produktová stránka ---------- */
 
 .os-produkt-detail {
-  padding-top: 112px;
+  padding-top: 72px;
   padding-bottom: 96px;
 }
 
@@ -16,7 +16,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--os-muted);
 }
 
 .os-drobecky a {
@@ -25,11 +25,11 @@
 }
 
 .os-drobecky a:hover {
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 .os-drobecky__tady {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-text-3);
 }
 
 .os-detail {
@@ -66,8 +66,8 @@
   border-radius: 24px;
   background: radial-gradient(
     120% 100% at 50% 0%,
-    color-mix(in srgb, var(--os-accent) 16%, #0b0b0d) 0%,
-    #0b0b0d 72%
+    color-mix(in srgb, var(--os-accent) 16%, var(--os-bg-soft)) 0%,
+    var(--os-bg-soft) 72%
   );
 }
 
@@ -86,9 +86,9 @@
 
 .os-galerie__zkratka {
   font-size: clamp(3rem, 12vw, 6rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--os-text-2);
 }
 
 .os-galerie__nahledy {
@@ -101,15 +101,15 @@
   width: 80px;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--os-line);
   border-radius: 12px;
-  background: #101013;
+  background: var(--os-bg-soft);
   cursor: pointer;
   padding: 0;
 }
 
 .os-galerie__nahled[aria-pressed="true"] {
-  border-color: var(--os-paper);
+  border-color: var(--os-text);
 }
 
 .os-galerie__nahled img {
@@ -125,7 +125,7 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-detail__nazev {
@@ -144,13 +144,13 @@
 
 .os-detail__cena {
   font-size: 1.875rem;
-  font-weight: 900;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .os-detail__cena-pozn {
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-detail__odznaky {
@@ -162,17 +162,17 @@
 
 .os-detail__odznaky span {
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 1px var(--os-line);
   padding: 4px 12px;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-text-3);
 }
 
 .os-detail__popis {
   margin-top: 24px;
   font-size: 1.0625rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--os-text-3);
 }
 
 .os-detail__popis > :first-child {
@@ -195,18 +195,18 @@
 }
 
 .os-detail__popis strong {
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 .os-detail__popis h2,
 .os-detail__popis h3,
 .os-detail__popis h4 {
+  font-family: var(--os-font-display);
   margin: 28px 0 10px;
   font-size: 1.25rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 /* Blok s velikosti a tlacitkem do kosiku */
@@ -264,7 +264,7 @@
   margin: 12px 0 0;
   max-width: 24rem;
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--os-muted);
 }
 
 .os-detail__tabulka {
@@ -290,13 +290,13 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-detail__tabulka dd {
   margin: 0;
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--os-text-2);
 }
 
 .os-tabulka-obal {
@@ -312,25 +312,25 @@
 }
 
 .os-tabulka th {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid var(--os-line);
   padding: 12px 24px 12px 0;
   text-align: left;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-tabulka td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--os-line);
   padding: 12px 24px 12px 0;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-text-3);
 }
 
 .os-tabulka td:first-child {
-  font-weight: 900;
-  color: var(--os-paper);
+  font-weight: 700;
+  color: var(--os-text);
 }
 
 /* ---------- Stránkování ---------- */
@@ -345,11 +345,11 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--os-text-3);
 }
 
 .os-strankovani a {
-  color: var(--os-paper);
+  color: var(--os-text);
   text-decoration: none;
 }
 
@@ -365,23 +365,23 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-stranka__obsah {
   margin-top: 40px;
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-text-3);
 }
 
 .os-stranka__obsah h2 {
+  font-family: var(--os-font-display);
   margin: 48px 0 14px;
   font-size: 1.625rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 .os-stranka__obsah p {
@@ -398,7 +398,7 @@
 }
 
 .os-stranka__obsah a {
-  color: var(--os-paper);
+  color: var(--os-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -411,18 +411,18 @@
 }
 
 .os-stranka__obsah th {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid var(--os-line);
   padding: 12px 20px 12px 0;
   text-align: left;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--os-muted);
 }
 
 .os-stranka__obsah td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--os-line);
   padding: 12px 20px 12px 0;
 }
 
@@ -450,7 +450,7 @@
 }
 
 .os-zasady__telo {
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: var(--os-text-2) !important;
 }
 
 .os-zasady__telo p,
@@ -471,11 +471,10 @@
 .os-zasady__telo h6 {
   margin: 40px 0 12px;
   font-family: inherit !important;
-  font-weight: 900 !important;
+  font-weight: 700 !important;
   line-height: 1.15 !important;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--os-paper) !important;
+  color: var(--os-text) !important;
 }
 
 .os-zasady__telo h1 { font-size: 1.75rem !important; }
@@ -492,11 +491,11 @@
 .os-zasady__telo strong,
 .os-zasady__telo b {
   font-weight: 700 !important;
-  color: var(--os-paper) !important;
+  color: var(--os-text) !important;
 }
 
 .os-zasady__telo a {
-  color: var(--os-paper) !important;
+  color: var(--os-text) !important;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -522,7 +521,7 @@
 
 .os-zasady__telo th {
   font-weight: 700 !important;
-  color: var(--os-paper) !important;
+  color: var(--os-text) !important;
 }
 
 /* Dlouha cisla uctu a e-maily at nepretecou na telefonu. */
@@ -535,24 +534,92 @@
   margin-top: 48px;
   border-top: 1px solid var(--os-line);
   padding-top: 24px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .os-zasady__zpet a {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--os-accent);
   text-decoration: none;
 }
 
 .os-zasady__zpet a:hover {
-  color: var(--os-paper);
+  color: var(--os-text);
 }
 
 .os-stranka__obsah > p:first-child em {
   display: block;
   font-size: 1.125rem;
   font-style: normal;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--os-text-2);
+}
+
+/* ==========================================================================
+   Svetly styl — doladeni produktove stranky
+   ========================================================================== */
+
+.os-detail__stitek,
+.os-stranka__stitek {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--os-accent);
+}
+
+.os-detail__nazev {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+}
+
+.os-detail__cena {
+  font-family: var(--os-font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.os-detail__odznaky span {
+  border: 1px solid var(--os-line);
+  box-shadow: none;
+  background: var(--os-bg-soft);
+  color: var(--os-text-3);
+}
+
+.os-galerie__hlavni {
+  border: 1px solid var(--os-line);
+  border-radius: var(--os-radius-lg, 28px);
+  box-shadow: var(--os-shadow);
+}
+
+.os-galerie__nahled {
+  border-color: var(--os-line);
+  background: var(--os-bg-soft);
+}
+
+.os-galerie__nahled[aria-pressed="true"] {
+  border-color: var(--os-accent);
+  box-shadow: 0 0 0 1px var(--os-accent);
+}
+
+.os-detail__tabulka dt,
+.os-tabulka th,
+.os-stranka__obsah th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--os-muted);
+}
+
+.os-detail__tabulka dd,
+.os-tabulka td {
+  color: var(--os-text-2);
+}
+
+.os-stranka__obsah,
+.os-zasady__telo {
+  color: var(--os-text-2) !important;
+}
+
+.os-stranka__obsah a {
+  color: var(--os-accent);
 }

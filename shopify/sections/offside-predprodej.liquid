@@ -24,7 +24,7 @@
 <section
   class="os os-section os-predprodej{% if section.settings.hide_text_desktop %} os-predprodej--bez-textu{% endif %}"
   id="os-predprodej"
-  style="--os-accent: {{ section.settings.accent }}; --os-on-accent: {{ section.settings.accent_text }};"
+  style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %}; --os-on-accent: {{ section.settings.accent_text }};"
 >
   {%- comment -%}
     Na velkych obrazovkach rika tohle same uz pas, takze by se text
@@ -217,7 +217,7 @@
       "label": "Poznámka pod tlačítkem",
       "default": "Předprodejní cena platí do konce termínu."
     },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" },
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" },
     { "type": "color", "id": "accent_text", "label": "Text na akcentu", "default": "#ffffff" }
   ],
   "presets": [{ "name": "Offside — Předprodej" }]

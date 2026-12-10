@@ -13,7 +13,7 @@
   {%- assign zkratka = product.title | split: ' ' | last | slice: 0, 3 -%}
 {%- endif -%}
 
-<section class="os os-produkt-detail" style="--os-accent: {{ section.settings.accent }};">
+<section class="os os-produkt-detail" style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %};">
   <div class="os__wrap">
     <nav class="os-drobecky" aria-label="Drobečková navigace">
       <a href="{{ routes.root_url }}">Domů</a>
@@ -192,7 +192,7 @@
       "label": "Poznámka pod tlačítkem",
       "default": "Univerzální velikost s posuvným uzlem · ruční výroba v Česku"
     },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" }
   ],
   "blocks": [
     {

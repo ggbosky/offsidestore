@@ -19,9 +19,10 @@
 <section
   class="os os-section"
   id="os-kluby"
-  style="--os-accent: {{ section.settings.accent }};"
+  style="--os-accent: {% render 'os-akcent', akcent: section.settings.accent %};"
 >
   <div class="os__wrap">
+    {%- if section.settings.eyebrow != blank -%}<p class="os__stitek">{{ section.settings.eyebrow }}</p>{%- endif -%}
     {%- if section.settings.heading != blank -%}
       <h2 class="os__display os__h2">{{ section.settings.heading }}</h2>
     {%- endif -%}
@@ -141,7 +142,7 @@
         t.setAttribute('aria-pressed', t === tile ? 'true' : 'false');
       });
 
-      var akcent = tile.dataset.accent || '#ec0016';
+      var akcent = tile.dataset.accent || '#2866cc';
       root.style.setProperty('--os-accent', akcent);
       root.style.setProperty('--os-on-accent', textNaBarve(akcent));
 
@@ -192,6 +193,13 @@
   "tag": "section",
   "class": "offside-section",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Štítek nad nadpisem",
+      "info": "Malý modrý text velkými písmeny. Prázdné = nezobrazí se.",
+      "default": "Klubové náramky"
+    },
     { "type": "text", "id": "heading", "label": "Nadpis", "default": "Komu fandíš?" },
     {
       "type": "collection",
@@ -218,7 +226,7 @@
     { "type": "header", "content": "Barvy, když produkt nemá metafieldy" },
     { "type": "color", "id": "default_from", "label": "Přechod — začátek", "default": "#b01e28" },
     { "type": "color", "id": "default_to", "label": "Přechod — konec", "default": "#340a0e" },
-    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#2866cc" }
   ],
   "presets": [{ "name": "Offside — Komu fandíš" }]
 }

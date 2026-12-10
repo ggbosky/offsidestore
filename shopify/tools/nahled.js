@@ -239,6 +239,8 @@ engine.registerFilter("divided_by", function (v, d) {
 engine.registerTag("form", {
   parse: function (token, remainTokens) {
     this.sablony = [];
+    const m = /class:\s*'([^']*)'/.exec(token.args || "");
+    this.trida = m ? m[1] : "";
     const stream = this.liquid.parser
       .parseStream(remainTokens)
       .on("tag:endform", function () {
@@ -251,7 +253,9 @@ engine.registerTag("form", {
     stream.start();
   },
   render: function* (ctx, emitter) {
-    emitter.write('<form method="post" action="#">');
+    emitter.write(
+      '<form method="post" action="#"' + (this.trida ? ' class="' + this.trida + '"' : "") + ">",
+    );
     ctx.push({ form: { posted_successfully: false, errors: null } });
     yield this.liquid.renderer.renderTemplates(this.sablony, ctx, emitter);
     ctx.pop();
@@ -338,15 +342,12 @@ function obal(telo) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     "<title>OffsideStore — náhled</title>",
-    '<link rel="preconnect" href="https://fonts.googleapis.com">',
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-    '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">',
     '<link rel="stylesheet" href="/assets/offside-global.css">',
     '<link rel="stylesheet" href="/assets/offside.css">',
     '<link rel="stylesheet" href="/assets/offside-stranky.css">',
     "<style>",
-    "  body { background:#0a0a0a; color:#f5f5f5; font-family:Archivo,system-ui,sans-serif; margin:0; }",
-    "  .nahled-lista { position:sticky; top:0; z-index:200; display:flex; gap:18px; align-items:center;",
+    "  body { background:#fff; color:#1c2733; margin:0; }",
+    "  .nahled-lista { position:fixed; left:0; right:0; bottom:0; z-index:200; display:flex; gap:18px; align-items:center;",
     "    background:#000; border-bottom:1px solid #222; padding:10px 18px; font-size:14px; }",
     "  .nahled-lista a { color:#bbb; text-decoration:none; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }",
     '  .nahled-lista a:hover { color:#fff; }',
@@ -454,7 +455,10 @@ async function stranka(cesta) {
   async function bezpecne(s) {
     if (!s || !fs.existsSync(path.join(ROOT, "sections", s.type + ".liquid"))) return "";
     try {
-      return await vykresliSekci(s.type, s, kontext);
+      // Shopify obali kazdou sekci do div.shopify-section; nase CSS na to
+      // spoleha (hero pod plovouci hlavickou), tak to nahled dela taky.
+      const trida = s.skupina ? "shopify-section shopify-section-group-" + s.skupina : "shopify-section";
+      return '<div class="' + trida + '">' + (await vykresliSekci(s.type, s, kontext)) + "</div>";
     } catch (e) {
       console.error("  chyba v " + s.type + ": " + e.message);
       return (
@@ -473,13 +477,20 @@ async function stranka(cesta) {
     if (!fs.existsSync(cestaSkupiny)) return "";
     const g = JSON.parse(fs.readFileSync(cestaSkupiny, "utf8"));
     const out = [];
-    for (const id of g.order) out.push(await bezpecne(g.sections[id]));
+    for (const id of g.order) {
+      out.push(await bezpecne(Object.assign({ skupina: jmenoSkupiny }, g.sections[id])));
+    }
     return out.join("\n");
   }
 
   const kusy = [];
+  kusy.push(await skupina("header-group"));
+  // Jako v Dawnu: obsah stranky lezi v <main id="MainContent">, na ktery
+  // miri odsazeni pod plovouci hlavickou v offside-global.css.
+  kusy.push('<main id="MainContent">');
   for (const id of tpl.order) kusy.push(await bezpecne(tpl.sections[id]));
   for (const typ of statickeSekce) kusy.push(await bezpecne({ type: typ }));
+  kusy.push("</main>");
   kusy.push(await skupina("footer-group"));
 
   return obal(kusy.join("\n"));
@@ -495,6 +506,7 @@ const TYPY = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
 };
 
 http
@@ -517,7 +529,14 @@ http
     const FOTKY = path.resolve(ROOT, "..", "public", "foto");
     let soubor = path.resolve(ROOT, cesta.replace(/^\/+/, ""));
     if (!fs.existsSync(soubor) && cesta.startsWith("/assets/")) {
-      const vFotkach = path.resolve(FOTKY, path.basename(cesta));
+      // Build prejmenovava par fotek na os-*.jpg, nahled je hleda pod puvodnim jmenem.
+      const ALIASY = {
+        "os-hero.jpg": "hero-beton.jpg",
+        "os-banner.jpg": "naramky-beton.jpg",
+        "os-vznik.jpg": "ruka-puk-slavia.jpg",
+      };
+      const jmeno = ALIASY[path.basename(cesta)] || path.basename(cesta);
+      const vFotkach = path.resolve(FOTKY, jmeno);
       if (vFotkach.startsWith(FOTKY) && fs.existsSync(vFotkach)) soubor = vFotkach;
     }
 

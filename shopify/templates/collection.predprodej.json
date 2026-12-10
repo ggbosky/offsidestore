@@ -13,7 +13,7 @@
         "button_label": "Na zboží",
         "link": "#os-zbozi",
         "note": "Předprodejní cena platí do konce termínu.",
-        "accent": "#ec0016",
+        "accent": "#2866cc",
         "accent_text": "#ffffff",
         "hide_text_desktop": false
       }
@@ -26,7 +26,7 @@
         "text": "",
         "columns": 4,
         "button_label": "",
-        "accent": "#ec0016"
+        "accent": "#2866cc"
       }
     }
   },

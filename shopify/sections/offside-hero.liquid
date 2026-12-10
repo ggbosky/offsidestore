@@ -11,94 +11,103 @@
 <section
   class="os os-hero"
   style="
-    --os-accent: {{ section.settings.accent }};
+    --os-accent: {% render 'os-akcent', akcent: section.settings.accent %};
     --os-on-accent: {{ section.settings.accent_text }};
-    --os-scrim: {{ section.settings.scrim | divided_by: 100.0 }};
-    min-height: {{ section.settings.height }}svh;
   "
 >
-  <div class="os-hero__media">
-    {%- if section.settings.image != blank -%}
-      {{
-        section.settings.image
-        | image_url: width: 2400
-        | image_tag:
-          loading: 'eager',
-          fetchpriority: 'high',
-          sizes: '100vw',
-          widths: '640, 960, 1280, 1600, 2000, 2400',
-          alt: section.settings.image.alt | default: section.settings.heading_1
-      }}
-    {%- else -%}
-      {%- comment -%}
-        Zaloha z assets, aby sekce fungovala hned po nahrani motivu.
-        Jakmile vyberes vlastni fotku v editoru, tahle se prestane pouzivat.
-      {%- endcomment -%}
-      <img
-        src="{{ 'os-hero.jpg' | asset_url }}"
-        alt="{{ section.settings.heading_1 | escape }}"
-        loading="eager"
-        fetchpriority="high"
-        width="2400"
-        height="1500"
-      >
-    {%- endif -%}
+  {%- comment -%}
+    Modry prechod se zakulacenym spodkem, text vlevo, fotka jako karta
+    vpravo. Cisla lezi v bilem pruhu, ktery prekryva spodni hranu prechodu.
+    Nastaveni "ztmaveni" a "vyska" zustala v editoru kvuli ulozenym
+    hodnotam; vyska urcuje minimalni vysku modre plochy (v % okna, max 760 px).
+  {%- endcomment -%}
+  <div class="os-hero__plocha" style="--os-hero-vyska: {{ section.settings.height }}svh;">
+    <div class="os__wrap os-hero__inner">
+      <div class="os-hero__text">
+        {%- if section.settings.eyebrow != blank -%}<p class="os__stitek">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h1 class="os__display os__h1 os-hero__h1">
+          {%- if section.settings.heading_1 != blank -%}
+            <span style="display:block">{{ section.settings.heading_1 }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_2 != blank -%}
+            <span class="os__accent-text" style="display:block">{{ section.settings.heading_2 }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_3 != blank -%}
+            <span style="display:block">{{ section.settings.heading_3 }}</span>
+          {%- endif -%}
+        </h1>
+
+        {%- if section.settings.text != blank -%}
+          <div class="os__lead">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+          <div class="os__buttons">
+            {%- if section.settings.button_1_label != blank -%}
+              <a class="os__btn os__btn--light" href="{{ section.settings.button_1_link | default: '#' }}">
+                {{ section.settings.button_1_label }}
+                <span class="os__sipka" aria-hidden="true">→</span>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_2_label != blank -%}
+              <a class="os__btn os__btn--glass" href="{{ section.settings.button_2_link | default: '#' }}">
+                {{ section.settings.button_2_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="os-hero__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1600
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              sizes: '(min-width: 1024px) 640px, 100vw',
+              widths: '640, 960, 1280, 1600',
+              alt: section.settings.image.alt | default: section.settings.heading_1
+          }}
+        {%- else -%}
+          {%- comment -%}
+            Zaloha z assets, aby sekce fungovala hned po nahrani motivu.
+          {%- endcomment -%}
+          <img
+            src="{{ 'os-hero.jpg' | asset_url }}"
+            alt="{{ section.settings.heading_1 | escape }}"
+            loading="eager"
+            fetchpriority="high"
+            width="2400"
+            height="1500"
+          >
+        {%- endif -%}
+      </div>
+    </div>
   </div>
 
-  <div class="os-hero__scrim"></div>
-  <div class="os-hero__foot"></div>
-
-  <div class="os-hero__inner">
+  {%- if section.blocks.size > 0 -%}
     <div class="os__wrap">
-      <h1 class="os__display os__h1 os-hero__h1">
-        {%- if section.settings.heading_1 != blank -%}
-          <span style="display:block">{{ section.settings.heading_1 }}</span>
-        {%- endif -%}
-        {%- if section.settings.heading_2 != blank -%}
-          <span class="os__accent-text" style="display:block">{{ section.settings.heading_2 }}</span>
-        {%- endif -%}
-        {%- if section.settings.heading_3 != blank -%}
-          <span style="display:block">{{ section.settings.heading_3 }}</span>
-        {%- endif -%}
-      </h1>
-
-      {%- if section.settings.text != blank -%}
-        <div class="os__lead">{{ section.settings.text }}</div>
-      {%- endif -%}
-
-      {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
-        <div class="os__buttons">
-          {%- if section.settings.button_1_label != blank -%}
-            <a
-              class="os__btn os__btn--accent"
-              href="{{ section.settings.button_1_link | default: '#' }}"
-            >
-              {{ section.settings.button_1_label }}
-            </a>
-          {%- endif -%}
-          {%- if section.settings.button_2_label != blank -%}
-            <a
-              class="os__btn os__btn--outline"
-              href="{{ section.settings.button_2_link | default: '#' }}"
-            >
-              {{ section.settings.button_2_label }}
-            </a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-
-      {%- if section.blocks.size > 0 -%}
-        <dl class="os-hero__stats">
-          {%- for block in section.blocks -%}
-            <div class="os-hero__stat" {{ block.shopify_attributes }}>
+      <dl class="os-hero__stats">
+        {%- for block in section.blocks -%}
+          <div class="os-hero__stat" {{ block.shopify_attributes }}>
+            <span class="os-hero__stat-ikona" aria-hidden="true">
+              {%- case forloop.index -%}
+                {%- when 1 -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+                {%- when 2 -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+                {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8a8 8 0 0016 0v-3a2 2 0 00-4 0"/></svg>
+              {%- endcase -%}
+            </span>
+            <div>
               <dt class="os-hero__stat-value">{{ block.settings.value }}</dt>
               <dd class="os-hero__stat-label">{{ block.settings.label }}</dd>
             </div>
-          {%- endfor -%}
-        </dl>
-      {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </dl>
     </div>
-  </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -107,6 +116,13 @@
   "tag": "section",
   "class": "offside-section",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Štítek nad nadpisem",
+      "info": "Malý modrý text velkými písmeny. Prázdné = nezobrazí se.",
+      "default": "Ručně splétané náramky"
+    },
     {
       "type": "header",
       "content": "Fotka na pozadí"
@@ -123,8 +139,8 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "label": "Ztmavení fotky pod textem",
-      "info": "Vyšší hodnota = čitelnější text, méně vidět fotku.",
+      "label": "Ztmavení fotky (nepoužívá se)",
+      "info": "Ve světlém stylu leží fotka vedle textu, ztmavení už není potřeba. Nastavení zůstává kvůli uloženým hodnotám.",
       "default": 80
     },
     {
@@ -134,7 +150,8 @@
       "max": 100,
       "step": 5,
       "unit": "vh",
-      "label": "Výška sekce",
+      "label": "Výška modré plochy",
+      "info": "Nejvýš 760 px, aby na velkém monitoru nevznikla prázdná modrá stěna.",
       "default": 100
     },
     {
@@ -199,7 +216,7 @@
       "type": "color",
       "id": "accent",
       "label": "Akcentní barva",
-      "default": "#ec0016"
+      "default": "#2866cc"
     },
     {
       "type": "color",
