@@ -411,8 +411,9 @@
   color: #ffffff;
 }
 
+/* Stejna cervena jako tlacitko: obe berou Akcentni barvu sekce. */
 .os-hero .os__accent-text {
-  color: var(--os-brand-light);
+  color: var(--os-accent);
 }
 
 .os-hero .os__lead {
