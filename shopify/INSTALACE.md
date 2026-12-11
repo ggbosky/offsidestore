@@ -57,32 +57,28 @@ každý počet znaků** a v její ceně už jsou znaky navíc započítané. Do 
 pak jde **jediná položka** a klub, nápis a barva tkaničky se k ní připíšou.
 Stejně to uvidíš v pokladně i v objednávce.
 
-### Nastav varianty
+### Nejrychleji: naimportuj přiložené CSV
 
-1. **Produkty → Základní konfigurační náramek → Varianty → Přidat možnosti,
-   například velikost nebo barvu**
-2. Název možnosti: *Počet znaků*. Hodnoty: `4`, `5`, `6` … až `12` (podle
-   maxima v konfigurátoru).
-3. Ulož a u každé varianty nastav cenu, třeba při 12 Kč za znak navíc:
+Admin → **Produkty → Importovat** → vyber `naramek-na-miru.csv` →
+**Nahrát a pokračovat** → **Importovat produkty**. Vznikne produkt
+**Náramek na míru** s variantami 4 až 12 znaků (302 až 398 Kč, tedy 290 Kč
++ 12 Kč za každý znak navíc), bez sledování skladu. Konfigurátor si ho najde
+sám, v editoru nic nastavovat nemusíš.
 
-   | Počet znaků | Cena |
-   | --- | --- |
-   | 4 | 302 Kč |
-   | 5 | 314 Kč |
-   | 6 | 326 Kč |
-   | 7 | 338 Kč |
-   | 8 | 350 Kč |
-   | 9 | 362 Kč |
-   | 10 | 374 Kč |
-   | 11 | 386 Kč |
-   | 12 | 398 Kč |
+Ceny pak měníš přímo u variant produktu. Do kolekce s kluby ho nepřidávej.
 
-4. U všech variant odškrtni **Sledovat množství**, ať se nikdy nevyprodají.
+### Nebo ručně
 
-Konfigurátor čte číslo z názvu varianty, takže hodnota může být i „6 znaků“.
-Nápisy do tří znaků jdou do košíku jako dosud, tedy jako náramek vybraného
-klubu za základní cenu. Když se produkt jmenuje jinak, vyber ho v **Offside —
-Konfigurátor → Náramek na míru**.
+1. Otevři produkt (třeba **Základní konfigurační náramek**) → **Varianty →
+   Přidat možnost**. Název *Počet znaků*, hodnoty `4` až `12`.
+2. U každé varianty nastav cenu (290 Kč + 12 Kč za každý znak nad tři).
+3. U všech variant vypni **Sledovat množství**.
+
+Konfigurátor bere první produkt s variantami v tomhle pořadí: vybraný
+v **Offside — Konfigurátor → Náramek na míru**, `naramek-na-miru`,
+`zakladni-konfiguracni-naramek`. Číslo čte z názvu varianty, takže hodnota
+může být i „6 znaků“. Nápisy do tří znaků jdou do košíku jako dosud, tedy
+jako náramek vybraného klubu.
 
 ### Záloha: příplatek za znak
 

@@ -1,0 +1,10 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Image Src,Image Position,Image Alt Text,Gift Card,Status
+naramek-na-miru,Náramek na míru,"<p>Náramek z hokejové tkaničky s vlastním nápisem. Do košíku ho vkládá konfigurátor podle délky nápisu, cena už obsahuje znaky navíc.</p>",OffsideStore,Náramek,na-miru,TRUE,Počet znaků,4,NA-MIRU-4,0,,continue,manual,302.00,TRUE,TRUE,https://cdn.shopify.com/s/files/1/1106/9023/8803/files/IMG_6577.jpg?v=1791306841,1,Náramek na míru,FALSE,active
+naramek-na-miru,,,,,,,,5,NA-MIRU-5,0,,continue,manual,314.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,6,NA-MIRU-6,0,,continue,manual,326.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,7,NA-MIRU-7,0,,continue,manual,338.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,8,NA-MIRU-8,0,,continue,manual,350.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,9,NA-MIRU-9,0,,continue,manual,362.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,10,NA-MIRU-10,0,,continue,manual,374.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,11,NA-MIRU-11,0,,continue,manual,386.00,TRUE,TRUE,,,,,
+naramek-na-miru,,,,,,,,12,NA-MIRU-12,0,,continue,manual,398.00,TRUE,TRUE,,,,,

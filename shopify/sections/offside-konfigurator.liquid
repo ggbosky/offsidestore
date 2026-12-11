@@ -63,9 +63,27 @@
   polozka se spravnou cenou a klub, napis a barva se k ni pripisou. Kdyz
   ne, plati puvodni zpusob s priplatkovym produktem.
 {%- endcomment -%}
-{%- assign na_miru = section.settings.custom_product -%}
-{%- if na_miru == blank and section.settings.custom_handle != blank -%}
-  {%- assign na_miru = all_products[section.settings.custom_handle] -%}
+{%- comment -%}
+  Bere se prvni produkt, ktery ma vic nez jednu variantu: vybrany v
+  nastaveni, pak handle z nastaveni, pak naramek-na-miru (z prilozeneho
+  CSV) a zakladni-konfiguracni-naramek. Produkt bez variant by nic
+  nerozlisil, tak se preskoci.
+{%- endcomment -%}
+{%- assign na_miru = blank -%}
+{%- if section.settings.custom_product != blank and section.settings.custom_product.variants.size > 1 -%}
+  {%- assign na_miru = section.settings.custom_product -%}
+{%- else -%}
+  {%- capture handly_na_miru -%}{{ section.settings.custom_handle }},naramek-na-miru,zakladni-konfiguracni-naramek{%- endcapture -%}
+  {%- assign handly_na_miru = handly_na_miru | split: ',' -%}
+  {%- for h in handly_na_miru -%}
+    {%- assign h = h | strip -%}
+    {%- if h == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign kandidat = all_products[h] -%}
+    {%- if kandidat != blank and kandidat.variants.size > 1 -%}
+      {%- assign na_miru = kandidat -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
 {%- endif -%}
 
 {%- assign prvni = kolekce.products.first -%}
@@ -402,8 +420,7 @@
       "type": "text",
       "id": "custom_handle",
       "label": "Handle náramku na míru",
-      "default": "zakladni-konfiguracni-naramek",
-      "info": "Použije se, když produkt není vybraný výše."
+      "info": "Nemusíš vyplňovat. Bez výběru se hledá naramek-na-miru a pak zakladni-konfiguracni-naramek, vždy první s variantami."
     },
     {
       "type": "header",
