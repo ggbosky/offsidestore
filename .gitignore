@@ -13,6 +13,7 @@ shopify/assets/os-*.jpg
 
 # Fotky pro lokalni nahled motivu
 shopify/nahled-fotky/
+shopify/nahled-zasady/
 
 # Rozbaleny balicek pro vlozeni do motivu (zip se generuje)
 predprodej-do-motivu/

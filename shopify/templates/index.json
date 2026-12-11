@@ -187,28 +187,10 @@
         "accent": "#ec0016",
         "accent_text": "#ffffff"
       }
-    },
-    "os_predprodej": {
-      "type": "offside-predprodej",
-      "settings": {
-        "eyebrow": "Právě běží",
-        "heading_1": "Spustili jsme",
-        "heading_2": "předprodej.",
-        "text": "<p>Exkluzivní merch — čepice a kšiltovky. Objednávej teď v předprodeji, po termínu se dělá jen to, co je objednané.</p>",
-        "banner_alt": "Spustili jsme předprodej exkluzivního merche, konec 10. 12. 2026",
-        "end_date": "2026-12-10",
-        "end_label": "Konec předprodeje",
-        "button_label": "Chci je",
-        "note": "Předprodejní cena platí do konce termínu.",
-        "accent": "#ec0016",
-        "accent_text": "#ffffff",
-        "hide_text_desktop": true
-      }
     }
   },
   "order": [
     "os_hero",
-    "os_predprodej",
     "os_kluby",
     "os_konfigurator",
     "os_vznik",

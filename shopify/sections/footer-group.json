@@ -12,20 +12,6 @@
             "links": "Klubové náramky | /collections/all\nKonfigurátor | /#os-konfigurator"
           }
         },
-        "f2": {
-          "type": "sloupec",
-          "settings": {
-            "title": "Zákazník",
-            "links": "Doprava a vrácení | /pages/doprava-a-vraceni\nVelikost | /pages/velikosti\nPéče o náramek | /pages/pece\nKontakt | /pages/kontakt"
-          }
-        },
-        "f3": {
-          "type": "sloupec",
-          "settings": {
-            "title": "Značka",
-            "links": "Náš příběh | /pages/pribeh\nSpolupráce a kluby | /pages/spoluprace"
-          }
-        },
         "f4": {
           "type": "zasady",
           "settings": {
@@ -33,7 +19,10 @@
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4"],
+      "block_order": [
+        "f1",
+        "f4"
+      ],
       "settings": {
         "brand_1": "Offside",
         "brand_2": "store",
@@ -51,5 +40,7 @@
       }
     }
   },
-  "order": ["os_footer"]
+  "order": [
+    "os_footer"
+  ]
 }

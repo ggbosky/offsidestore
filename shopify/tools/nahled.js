@@ -20,18 +20,18 @@ const PORT = Number(process.argv[2]) || 4320;
 /* ---------- Falesny obchod ---------- */
 
 const KLUBY = [
-  ["hc-slavia-praha", "HC Slavia Praha", "SPA", "#b01e28", "#340a0e", "#ffffff"],
-  ["hc-ocelari-trinec", "HC Oceláři Třinec", "TRI", "#ec0016", "#3d0206", "#ffffff"],
-  ["psg-berani-zlin", "PSG Berani Zlín", "ZLN", "#f2c300", "#111111", "#111111"],
-  ["bili-tygri-liberec", "Bílí Tygři Liberec", "LIB", "#0b4ea2", "#061d3d", "#ffffff"],
-  ["rytiri-kladno", "Rytíři Kladno", "KLA", "#0f9d4f", "#04301a", "#ffffff"],
-  ["hc-dynamo-pardubice", "HC Dynamo Pardubice", "PCE", "#ff6b00", "#3d1a00", "#ffffff"],
-  ["hc-vitkovice-ridera", "HC Vítkovice Ridera", "VIT", "#3fa9e0", "#0d2d3d", "#ffffff"],
-  ["hc-kometa-brno", "HC Kometa Brno", "BRN", "#c0c0c0", "#3a3a3a", "#111111"],
-  ["hc-olomouc", "HC Olomouc", "OLO", "#7a4a2b", "#2b1a0f", "#ffffff"],
-  ["bk-mlada-boleslav", "BK Mladá Boleslav", "MBL", "#0b4ea2", "#061d3d", "#ffffff"],
-  ["mountfield-hk", "Mountfield HK", "HKR", "#111111", "#333333", "#ffffff"],
-  ["hc-energie-karlovy-vary", "HC Energie Karlovy Vary", "KVA", "#b01e28", "#340a0e", "#ffffff"],
+  ["naramek-hc-slavia-praha-sla", "HC Slavia Praha", "SLA", "#b01e28", "#340a0e", "#ffffff"],
+  ["naramek-hc-sparta-praha-spa", "HC Sparta Praha", "SPA", "#8a1020", "#2a050a", "#ffffff"],
+  ["naramek-hc-ocelari-trinec-tri", "HC Oceláři Třinec", "TRI", "#ec0016", "#3d0206", "#ffffff"],
+  ["naramek-hc-dynamo-pardubice-pce", "HC Dynamo Pardubice", "PCE", "#c8102e", "#1a1a1a", "#ffffff"],
+  ["naramek-kometa-brno-kom", "HC Kometa Brno", "KOM", "#0b4ea2", "#061d3d", "#ffffff"],
+  ["naramek-hc-rytiri-kladno-kla", "HC Rytíři Kladno", "KLA", "#0f9d4f", "#04301a", "#ffffff"],
+  ["naramek-hc-verva-litvinov-lit", "HC Verva Litvínov", "LIT", "#0b4ea2", "#061d3d", "#ffffff"],
+  ["naramek-ri-okna-berani-zlin-zln", "RI Okna Berani Zlín", "ZLN", "#f2c300", "#111111", "#111111"],
+  ["naramek-vhk-robe-vsetin-vse", "VHK Robe Vsetín", "VSE", "#d81e05", "#2b0601", "#ffffff"],
+  ["naramek-dukla-jihlava-jih", "Dukla Jihlava", "JIH", "#c8102e", "#1a1a1a", "#ffffff"],
+  ["naramek-hk-dukla-trencin-tre", "HK Dukla Trenčín", "TRE", "#c8102e", "#1a1a1a", "#ffffff"],
+  ["naramek-hc-slovan-bratislava-slb", "HC Slovan Bratislava", "SLB", "#3fa9e0", "#0d2d3d", "#ffffff"],
 ];
 
 function obrazek(cesta) {
@@ -52,7 +52,7 @@ const MAME_FOTKY = fs.existsSync(path.join(ROOT, "nahled-fotky"));
 
 function produkt(i) {
   const [handle, title, abbr, from, to, ink] = KLUBY[i];
-  const img = MAME_FOTKY ? obrazek("/nahled-fotky/p" + ((i % 8) + 1) + ".jpg") : null;
+  const img = MAME_FOTKY ? obrazek("/nahled-fotky/" + abbr.toLowerCase() + ".jpg") : null;
   const varianta = {
     id: 1000 + i,
     title: "Default Title",
@@ -107,8 +107,19 @@ EXISTUJICI.forEach(function (h) {
   STRANKY[h] = { handle: h, title: h, url: '/pages/' + h };
 });
 
+// Skutecne zasady z obchodu (shopify/nahled-zasady/zasady.json, stazene
+// z /policies/*, v .gitignore). Kdyz soubor chybi, bere se ukazka nize.
+const CESTA_ZASAD = path.join(ROOT, "nahled-zasady", "zasady.json");
+const SKUTECNE_ZASADY = fs.existsSync(CESTA_ZASAD)
+  ? JSON.parse(fs.readFileSync(CESTA_ZASAD, "utf8"))
+  : null;
+
 // ZASADY=zadne simuluje obchod bez zverejnenych zasad.
-const ZASADY = process.env.ZASADY === 'zadne' ? [] : [
+const ZASADY = process.env.ZASADY === 'zadne' ? [] : SKUTECNE_ZASADY
+  ? Object.keys(SKUTECNE_ZASADY).map(function (h) {
+      return { title: SKUTECNE_ZASADY[h].title, url: '/policies/' + h, body: SKUTECNE_ZASADY[h].body };
+    })
+  : [
   { title: 'Zásady vracení peněz', url: '/policies/refund-policy' },
   { title: 'Zásady ochrany osobních údajů', url: '/policies/privacy-policy' },
   { title: 'Podmínky služby', url: '/policies/terms-of-service' },
@@ -130,11 +141,9 @@ const TELO_ZASADY = [
   '<p><a href="/pages/kontakt" style="color:#1155cc">Kontaktuj nás</a></p>',
 ].join(' ');
 
-const ZASADA = {
-  title: "Terms of service",
-  url: "/policies/terms-of-service",
-  body: TELO_ZASADY,
-};
+const ZASADA = SKUTECNE_ZASADY
+  ? ZASADY.find(function (z) { return z.url === "/policies/terms-of-service"; }) || ZASADY[0]
+  : { title: "Terms of service", url: "/policies/terms-of-service", body: TELO_ZASADY };
 
 const KOLEKCE = {
   id: 1,
@@ -210,7 +219,9 @@ engine.registerFilter("image_tag", function (src) {
   const a = {};
   for (let i = 0; i < args.length; i += 1) {
     const x = args[i];
-    if (x && typeof x === "object" && !Array.isArray(x)) {
+    if (Array.isArray(x) && x.length === 2 && typeof x[0] === "string") {
+      a[x[0]] = x[1];
+    } else if (x && typeof x === "object" && !Array.isArray(x)) {
       Object.assign(a, x);
     } else if (typeof x === "string" && i + 1 < args.length) {
       a[x] = args[i + 1];
@@ -380,6 +391,10 @@ const SABLONY = {
   "/predprodej": "collection.predprodej",
   "/zasady": "policy",
 };
+// Kazda zasada ma i svou adresu /policies/<handle>, jako v Shopify.
+ZASADY.forEach(function (z) {
+  if (z.body) SABLONY[z.url] = "policy";
+});
 
 // Kolekce predprodeje: cepice a ksiltovky s vizualy z public/foto.
 const CEPICE = [
@@ -453,7 +468,7 @@ async function stranka(cesta) {
     collection: cesta === "/predprodej" ? KOLEKCE_PREDPRODEJ : cesta === "/kolekce" ? KOLEKCE : null,
     product: cesta === "/produkt" ? PRODUKTY[0] : null,
     page: null,
-    policy: cesta === "/zasady" ? ZASADA : null,
+    policy: cesta === "/zasady" ? ZASADA : ZASADY.find(function (z) { return z.url === cesta && z.body; }) || null,
     cart: { item_count: 0 },
   };
 
