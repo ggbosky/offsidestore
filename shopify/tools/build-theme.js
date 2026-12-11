@@ -112,7 +112,7 @@ if (!layout.includes("offside-global.css")) {
 
 const sdPath = path.join(DAWN, "config", "settings_data.json");
 const sd = JSON.parse(fs.readFileSync(sdPath, "utf8"));
-const preset = sd.presets[sd.current];
+const preset = typeof sd.current === "string" ? sd.presets[sd.current] : sd.current;
 
 const svetle = {
   background: "#FFFFFF",
@@ -134,6 +134,12 @@ preset.page_width = 1240;
 preset.buttons_radius = 40;
 preset.buttons_border_thickness = 0;
 preset.card_color_scheme = preset.card_color_scheme || "scheme-1";
+// "current" v cisté Dawn je jen jmeno predvolby ("Dawn"). Editor motivu
+// ale hleda barevna schemata primo v "current" a bez nich hlasi "barevna
+// schemata musi byt definovana v settings_data a settings_schema".
+// Zapiseme proto do "current" celou kopii predvolby, tak jak to Shopify
+// samo ulozi po prvnim ulozeni v editoru.
+sd.current = JSON.parse(JSON.stringify(preset));
 fs.writeFileSync(sdPath, JSON.stringify(sd, null, 2) + "\n");
 console.log("paleta: " + Object.keys(preset.color_schemes).length + " schemat na svetlou");
 
