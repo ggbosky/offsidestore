@@ -118,7 +118,7 @@ const svetle = {
   background: "#FFFFFF",
   background_gradient: "",
   text: "#1C2733",
-  button: "#2866CC",
+  button: "#EC0016",
   button_label: "#FFFFFF",
   secondary_button_label: "#1C2733",
   shadow: "#122646",

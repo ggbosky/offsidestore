@@ -41,7 +41,7 @@
         "button_1_link": "#os-kluby",
         "button_2_label": "Vytvořit vlastní",
         "button_2_link": "#os-konfigurator",
-        "accent": "#2866cc",
+        "accent": "#ec0016",
         "accent_text": "#ffffff"
       }
     },
@@ -54,7 +54,7 @@
         "note": "Ruční výroba · univerzální i na míru",
         "default_from": "#b01e28",
         "default_to": "#340a0e",
-        "accent": "#2866cc"
+        "accent": "#ec0016"
       }
     },
     "os_konfigurator": {
@@ -67,7 +67,7 @@
         "palette": "#111111,#FFFFFF,#B01E28,#0B4EA2,#3FA9E0,#0F9D4F,#F2C300,#FF6B00,#C0C0C0,#7A4A2B",
         "default_from": "#b01e28",
         "default_to": "#340a0e",
-        "accent": "#2866cc",
+        "accent": "#ec0016",
         "accent_text": "#ffffff",
         "free_chars": 3,
         "max_chars": 12
@@ -113,7 +113,7 @@
       ],
       "settings": {
         "heading": "Jak vzniká",
-        "accent": "#2866cc"
+        "accent": "#ec0016"
       }
     },
     "os_faq": {
@@ -172,7 +172,7 @@
       ],
       "settings": {
         "heading": "Časté dotazy",
-        "accent": "#2866cc"
+        "accent": "#ec0016"
       }
     },
     "os_cta": {
@@ -184,7 +184,7 @@
         "button_1_link": "#os-konfigurator",
         "button_2_label": "Prohlédnout kolekce",
         "button_2_link": "shopify://collections/all",
-        "accent": "#2866cc",
+        "accent": "#ec0016",
         "accent_text": "#ffffff"
       }
     },
@@ -200,7 +200,7 @@
         "end_label": "Konec předprodeje",
         "button_label": "Chci je",
         "note": "Předprodejní cena platí do konce termínu.",
-        "accent": "#2866cc",
+        "accent": "#ec0016",
         "accent_text": "#ffffff",
         "hide_text_desktop": true
       }

@@ -98,36 +98,31 @@
 .os,
 :root {
   --os-bg: #ffffff;
-  --os-bg-soft: #f5f8fc;
-  --os-text: #1c2733;
-  --os-text-2: #3f4b58;
-  --os-text-3: #556270;
-  --os-muted: #66727f;
-  --os-line: #e4eaf1;
-  --os-line-strong: #c9d4e1;
+  --os-bg-soft: #f7f7f8;
+  --os-text: #18181d;
+  --os-text-2: #3a3a42;
+  --os-text-3: #52525b;
+  --os-muted: #686871;
+  --os-line: #ebebee;
+  --os-line-strong: #d5d5db;
 
-  --os-blue: #2866cc;
-  --os-blue-dark: #1b4fa8;
-  --os-blue-50: #eef4fe;
-  --os-blue-100: #dbe7fc;
-  --os-cyan: #a8e4ff;
+  --os-brand: #ec0016;
+  --os-brand-dark: #b70011;
+  --os-brand-50: #fff0f1;
+  --os-brand-100: #ffdde0;
+  --os-brand-light: #ff4655;
 
   --os-radius: 16px;
   --os-radius-lg: 28px;
-  --os-shadow: 0 1px 2px rgba(18, 38, 70, 0.04), 0 6px 20px rgba(18, 38, 70, 0.06);
-  --os-shadow-lg: 0 2px 6px rgba(18, 38, 70, 0.05), 0 24px 56px -16px rgba(18, 38, 70, 0.22);
+  --os-shadow: 0 1px 2px rgba(20, 20, 28, 0.04), 0 6px 20px rgba(20, 20, 28, 0.06);
+  --os-shadow-lg: 0 2px 6px rgba(20, 20, 28, 0.05), 0 24px 56px -16px rgba(20, 20, 28, 0.22);
 
   --os-font: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --os-font-display: "Barlow", "Public Sans", "Helvetica Neue", Arial, sans-serif;
-
-  --os-hero-gradient:
-    radial-gradient(at 85% 5%, rgba(168, 234, 255, 0.34) 0%, transparent 55%),
-    radial-gradient(at 80% 95%, rgba(139, 189, 255, 0.34) 0%, transparent 48%),
-    linear-gradient(115deg, #153e8d 0%, #246bcb 50%, #4f94ed 100%);
 }
 
 .os {
-  --os-accent: var(--os-blue);
+  --os-accent: var(--os-brand);
   --os-on-accent: #ffffff;
 
   background: var(--os-bg);
@@ -287,13 +282,13 @@
 /* Na modrem prechodu: bile tlacitko s modrym textem a pruhledne vedle. */
 .os__btn--light {
   background: #ffffff;
-  color: var(--os-blue-dark);
-  box-shadow: 0 8px 22px -10px rgba(8, 30, 70, 0.45);
+  color: var(--os-brand-dark);
+  box-shadow: 0 8px 22px -10px rgba(20, 0, 4, 0.45);
 }
 
 .os__btn--light:hover,
 .os__btn--light:focus-visible {
-  background: #f2f7ff;
+  background: #fff5f5;
 }
 
 .os__btn--glass {
@@ -310,6 +305,12 @@
 
 /* ---------- HERO ---------- */
 
+/*
+  Fotka pres celou plochu se zakulacenym spodkem. Text stoji vlevo na
+  ztmaveni, ktere jde zleva doprava (na telefonu zdola nahoru), takze
+  produkt vpravo zustava videt. Silu ztmaveni nastavuje --os-scrim.
+*/
+
 .os-hero {
   position: relative;
   background: transparent;
@@ -320,44 +321,73 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(var(--os-hero-vyska, 100svh), 760px);
+  min-height: min(var(--os-hero-vyska, 100svh), 820px);
   overflow: hidden;
   border-radius: 0 0 36px 36px;
-  background: var(--os-hero-gradient);
+  background: #120a0b;
   color: #ffffff;
 }
 
-/* Jemne svetlo v pozadi, at plocha neni placata. */
-.os-hero__plocha::before {
-  content: "";
+.os-hero__media {
   position: absolute;
-  inset: auto -10% -40% 40%;
-  height: 80%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
-  pointer-events: none;
+  inset: 0;
+}
+
+.os-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 70%;
+}
+
+.os-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 90% at 0% 100%, rgba(236, 0, 22, 0.32) 0%, transparent 60%),
+    linear-gradient(
+      to top,
+      rgba(14, 6, 8, 0.96) 0%,
+      rgba(14, 6, 8, calc(var(--os-scrim, 0.8) * 0.85)) 55%,
+      rgba(14, 6, 8, 0.35) 100%
+    );
+}
+
+@media (min-width: 768px) {
+  .os-hero__scrim {
+    background:
+      radial-gradient(60% 90% at 0% 100%, rgba(236, 0, 22, 0.3) 0%, transparent 60%),
+      linear-gradient(
+        to right,
+        rgba(14, 6, 8, 0.92) 0%,
+        rgba(14, 6, 8, var(--os-scrim, 0.8)) 38%,
+        rgba(14, 6, 8, 0.15) 75%,
+        transparent 100%
+      );
+  }
 }
 
 .os-hero__inner {
   position: relative;
-  display: grid;
-  gap: 40px;
   width: 100%;
-  padding-top: 128px;
-  padding-bottom: 96px;
+  padding-top: 132px;
+  padding-bottom: 104px;
 }
 
 @media (min-width: 1024px) {
   .os-hero__inner {
-    grid-template-columns: 1.08fr 0.92fr;
-    align-items: center;
-    gap: 64px;
-    padding-top: 148px;
-    padding-bottom: 120px;
+    padding-top: 156px;
+    padding-bottom: 128px;
   }
 }
 
+.os-hero__text {
+  max-width: 40rem;
+}
+
 .os-hero .os__stitek {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .os-hero__h1,
@@ -366,33 +396,12 @@
 }
 
 .os-hero .os__accent-text {
-  color: var(--os-cyan);
+  color: var(--os-brand-light);
 }
 
 .os-hero .os__lead {
-  max-width: 34rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.os-hero__media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 28px;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 30px 60px -20px rgba(5, 20, 50, 0.55);
-}
-
-@media (min-width: 1024px) {
-  .os-hero__media {
-    transform: rotate(1.5deg);
-  }
-}
-
-.os-hero__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 32rem;
+  color: rgba(255, 255, 255, 0.84);
 }
 
 /* Cisla v bilem pruhu, ktery prekryva spodni hranu modre plochy. */
@@ -447,8 +456,8 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--os-blue-50);
-  color: var(--os-blue);
+  background: var(--os-brand-50);
+  color: var(--os-brand);
 }
 
 .os-hero__stat-ikona svg {
@@ -563,7 +572,7 @@
   content: "";
   position: absolute;
   inset: 45% 0 0 0;
-  background: linear-gradient(to top, rgba(10, 20, 35, 0.28), transparent);
+  background: linear-gradient(to top, rgba(10, 10, 14, 0.28), transparent);
   pointer-events: none;
 }
 
@@ -833,11 +842,11 @@
 }
 
 .os-vznik__item {
-  --vznik-bg: linear-gradient(160deg, #eaf2ff 0%, #cfe0fd 100%);
+  --vznik-bg: linear-gradient(160deg, #fff1f2 0%, #ffd6da 100%);
   display: flex;
   flex-direction: column;
   min-height: 220px;
-  border: 1px solid rgba(40, 102, 204, 0.18);
+  border: 1px solid rgba(236, 0, 22, 0.16);
   border-radius: 24px;
   background: var(--vznik-bg);
   padding: 22px 24px 26px;
@@ -845,16 +854,16 @@
 }
 
 .os-vznik__item:nth-child(4n + 2) {
-  --vznik-bg: linear-gradient(160deg, #c8dbfb 0%, #9fbff4 100%);
+  --vznik-bg: linear-gradient(160deg, #ffc9ce 0%, #ff98a1 100%);
 }
 
 .os-vznik__item:nth-child(4n + 3) {
-  --vznik-bg: linear-gradient(160deg, #7ea9f0 0%, #4f86e4 100%);
+  --vznik-bg: linear-gradient(160deg, #f6505d 0%, #e3192b 100%);
   color: #ffffff;
 }
 
 .os-vznik__item:nth-child(4n + 4) {
-  --vznik-bg: linear-gradient(160deg, #3c76de 0%, #1d4fb6 100%);
+  --vznik-bg: linear-gradient(160deg, #d60016 0%, #8f000d 100%);
   color: #ffffff;
 }
 
@@ -882,6 +891,7 @@
 
 .os-vznik__title {
   margin: auto 0 0;
+  color: inherit;
   font-family: var(--os-font-display);
   font-size: clamp(1.5rem, 2.4vw, 1.875rem);
   font-weight: 600;
@@ -947,7 +957,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--os-blue-50);
+  background: var(--os-brand-50);
   font-size: 1.25rem;
   line-height: 1;
   color: var(--os-accent);
@@ -956,7 +966,7 @@
 
 .os-faq__item[open] .os-faq__sign {
   transform: rotate(45deg);
-  background: var(--os-blue-100);
+  background: var(--os-brand-100);
 }
 
 .os-faq__a {
@@ -983,7 +993,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 32px;
-  background: linear-gradient(100deg, #aee8fb 0%, #d6f3f6 48%, #dcf7dc 100%);
+  background: linear-gradient(100deg, #ffd5d9 0%, #fff1f1 48%, #ffe4dc 100%);
   padding-top: 64px;
   padding-bottom: 64px;
 }
@@ -1507,14 +1517,14 @@
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 30px -12px rgba(10, 30, 70, 0.25);
+  box-shadow: 0 10px 30px -12px rgba(20, 20, 28, 0.25);
   padding: 0 12px 0 20px;
   transition: box-shadow 300ms ease, background-color 300ms ease;
 }
 
 .os-hlavicka.je-odscrollovano .os-hlavicka__pas {
   background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 14px 36px -14px rgba(10, 30, 70, 0.32);
+  box-shadow: 0 14px 36px -14px rgba(20, 20, 28, 0.32);
 }
 
 .os-znacka {
@@ -1560,8 +1570,8 @@
 }
 
 .os-hlavicka__nav a:hover {
-  background: var(--os-blue-50);
-  color: var(--os-blue-dark);
+  background: var(--os-brand-50);
+  color: var(--os-brand-dark);
 }
 
 .os-hlavicka__akce {
@@ -1684,7 +1694,7 @@
 }
 
 .os-hlavicka__rozbal a:hover {
-  background: var(--os-blue-50);
+  background: var(--os-brand-50);
 }
 
 /* ---------- Patička ---------- */
@@ -1985,7 +1995,7 @@
   gap: 8px;
   margin: 0 0 16px;
   border-radius: 999px;
-  background: var(--os-blue-50);
+  background: var(--os-brand-50);
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
@@ -2118,7 +2128,7 @@
 }
 
 .os-konf__naramek {
-  filter: drop-shadow(0 18px 26px rgba(18, 38, 70, 0.22));
+  filter: drop-shadow(0 18px 26px rgba(20, 20, 28, 0.22));
 }
 
 .os-konf__stitek,
@@ -2251,12 +2261,12 @@
 }
 
 .os-konf__odkaz:hover {
-  color: var(--os-blue-dark);
+  color: var(--os-brand-dark);
 }
 
 .os-konf__upozorneni {
   border-left-color: var(--os-accent);
-  background: var(--os-blue-50);
+  background: var(--os-brand-50);
   color: var(--os-text-2);
 }
 
@@ -2280,14 +2290,14 @@
 }
 
 .os-kluby__detail:hover {
-  color: var(--os-blue-dark);
+  color: var(--os-brand-dark);
 }
 
 /* Paticka: bila karta se stinem na jemnem modrobilem pozadi. */
 
 .os-paticka {
   border-top: 0;
-  background: linear-gradient(180deg, #ffffff 0%, #eef4fb 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f6 100%);
   padding: 24px 12px 28px;
 }
 

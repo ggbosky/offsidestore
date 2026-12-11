@@ -1,15 +1,12 @@
 {%- comment -%}
   Barva akcentu sekce.
 
-  Motiv byl puvodne cerno-cerveny a kazda sekce si v editoru ulozila
-  cervenou #ec0016. Ve svetlem stylu je akcent modry. Aby obchod po nahrani
-  novych souboru nemusel prepinat barvu v kazde sekci zvlast, puvodni
-  vychozi cervena se tu cte jako nova vychozi modra.
-
-  Kdo chce cervenou zpet, vybere v editoru jakykoliv jiny odstin cervene
-  (napr. #e00014) — ten uz se nepreklada.
+  Vrati barvu z nastaveni sekce, a kdyz je prazdna, cervenou #ec0016.
+  Vsechny sekce si akcent berou odsud, takze kdyby se jednou menila
+  vychozi barva nebo bylo potreba starou barvu prekladat na novou,
+  dela se to na jednom miste.
 
   Pouziti: {% render 'os-akcent', akcent: section.settings.accent %}
 {%- endcomment -%}
-{%- assign a = akcent | default: '#2866cc' | downcase | strip -%}
-{%- if a == '#ec0016' -%}#2866cc{%- else -%}{{ a }}{%- endif -%}
+{%- assign a = akcent | default: '#ec0016' | downcase | strip -%}
+{{- a -}}

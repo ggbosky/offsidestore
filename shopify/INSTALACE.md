@@ -180,11 +180,12 @@ Pořadí sekcí na domovské stránce se dá kdykoli přetáhnout myší.
 ## Co se dá nastavit
 
 ### Offside — Hero
-Štítek nad nadpisem, tři řádky nadpisu zvlášť (prostřední je světle modrý),
-text, dvě tlačítka, fotka, výška modré plochy (nejvýš 760 px) a akcentní
-barva. Fotka stojí jako karta vpravo od textu, na telefonu pod ním. Čísla
-dole jsou bloky a leží v bílém pruhu s ikonkami přes spodní hranu modré
-plochy. Volba *Ztmavení fotky* ve světlém stylu nic nedělá.
+Štítek nad nadpisem, tři řádky nadpisu zvlášť (prostřední je světle
+červený), text, dvě tlačítka, fotka, ztmavení fotky, výška úvodu (nejvýš
+820 px) a akcentní barva. Fotka vyplňuje celou šířku se zakulacenými
+spodními rohy. Text leží vlevo na tmavém přechodu s jemnou červenou
+září, na telefonu dole. Čísla dole jsou bloky a leží v bílé kartě
+s ikonkami přes spodní hranu fotky.
 
 ### Offside — Komu fandíš
 Kolekce, počet klubů, text tlačítka, popisek pod názvem a záložní barvy pro

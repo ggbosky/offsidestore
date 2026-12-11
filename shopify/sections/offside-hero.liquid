@@ -16,12 +16,43 @@
   "
 >
   {%- comment -%}
-    Modry prechod se zakulacenym spodkem, text vlevo, fotka jako karta
-    vpravo. Cisla lezi v bilem pruhu, ktery prekryva spodni hranu prechodu.
-    Nastaveni "ztmaveni" a "vyska" zustala v editoru kvuli ulozenym
-    hodnotam; vyska urcuje minimalni vysku modre plochy (v % okna, max 760 px).
+    Fotka pres celou plochu se zakulacenym spodkem, pres ni ztmaveni
+    zleva (na telefonu zdola), aby byl text citelny. Silu ztmaveni
+    i vysku plochy jde menit v editoru. Cisla lezi v bilem pruhu, ktery
+    prekryva spodni hranu plochy.
   {%- endcomment -%}
-  <div class="os-hero__plocha" style="--os-hero-vyska: {{ section.settings.height }}svh;">
+  <div
+    class="os-hero__plocha"
+    style="--os-hero-vyska: {{ section.settings.height }}svh; --os-scrim: {{ section.settings.scrim | divided_by: 100.0 }};"
+  >
+    <div class="os-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '100vw',
+            widths: '640, 960, 1280, 1600, 2000, 2400',
+            alt: section.settings.image.alt | default: section.settings.heading_1
+        }}
+      {%- else -%}
+        {%- comment -%}
+          Zaloha z assets, aby sekce fungovala hned po nahrani motivu.
+        {%- endcomment -%}
+        <img
+          src="{{ 'os-hero.jpg' | asset_url }}"
+          alt="{{ section.settings.heading_1 | escape }}"
+          loading="eager"
+          fetchpriority="high"
+          width="2400"
+          height="1500"
+        >
+      {%- endif -%}
+    </div>
+    <div class="os-hero__scrim" aria-hidden="true"></div>
+
     <div class="os__wrap os-hero__inner">
       <div class="os-hero__text">
         {%- if section.settings.eyebrow != blank -%}<p class="os__stitek">{{ section.settings.eyebrow }}</p>{%- endif -%}
@@ -44,7 +75,7 @@
         {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
           <div class="os__buttons">
             {%- if section.settings.button_1_label != blank -%}
-              <a class="os__btn os__btn--light" href="{{ section.settings.button_1_link | default: '#' }}">
+              <a class="os__btn os__btn--accent" href="{{ section.settings.button_1_link | default: '#' }}">
                 {{ section.settings.button_1_label }}
                 <span class="os__sipka" aria-hidden="true">→</span>
               </a>
@@ -55,33 +86,6 @@
               </a>
             {%- endif -%}
           </div>
-        {%- endif -%}
-      </div>
-
-      <div class="os-hero__media">
-        {%- if section.settings.image != blank -%}
-          {{
-            section.settings.image
-            | image_url: width: 1600
-            | image_tag:
-              loading: 'eager',
-              fetchpriority: 'high',
-              sizes: '(min-width: 1024px) 640px, 100vw',
-              widths: '640, 960, 1280, 1600',
-              alt: section.settings.image.alt | default: section.settings.heading_1
-          }}
-        {%- else -%}
-          {%- comment -%}
-            Zaloha z assets, aby sekce fungovala hned po nahrani motivu.
-          {%- endcomment -%}
-          <img
-            src="{{ 'os-hero.jpg' | asset_url }}"
-            alt="{{ section.settings.heading_1 | escape }}"
-            loading="eager"
-            fetchpriority="high"
-            width="2400"
-            height="1500"
-          >
         {%- endif -%}
       </div>
     </div>
@@ -139,8 +143,8 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "label": "Ztmavení fotky (nepoužívá se)",
-      "info": "Ve světlém stylu leží fotka vedle textu, ztmavení už není potřeba. Nastavení zůstává kvůli uloženým hodnotám.",
+      "label": "Ztmavení fotky pod textem",
+      "info": "Vyšší hodnota = čitelnější text, méně vidět fotku.",
       "default": 80
     },
     {
@@ -150,8 +154,8 @@
       "max": 100,
       "step": 5,
       "unit": "vh",
-      "label": "Výška modré plochy",
-      "info": "Nejvýš 760 px, aby na velkém monitoru nevznikla prázdná modrá stěna.",
+      "label": "Výška úvodu",
+      "info": "Nejvýš 820 px, aby fotka na velkém monitoru nebyla zbytečně roztažená.",
       "default": 100
     },
     {
@@ -216,7 +220,7 @@
       "type": "color",
       "id": "accent",
       "label": "Akcentní barva",
-      "default": "#2866cc"
+      "default": "#ec0016"
     },
     {
       "type": "color",

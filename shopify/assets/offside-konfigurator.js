@@ -309,7 +309,7 @@
         stav.barva = tile.dataset.lace || stav.barva;
         stav.klubovaBarva = stav.barva;
 
-        var akcent = tile.dataset.accent || "#2866cc";
+        var akcent = tile.dataset.accent || "#ec0016";
         root.style.setProperty("--os-accent", akcent);
         root.style.setProperty("--os-on-accent", textNaBarve(akcent));
 

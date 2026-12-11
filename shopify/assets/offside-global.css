@@ -7,26 +7,26 @@
 
 :root {
   --os-bg: #ffffff;
-  --os-bg-soft: #f5f8fc;
-  --os-text: #1c2733;
-  --os-text-2: #3f4b58;
-  --os-text-3: #556270;
-  --os-muted: #66727f;
-  --os-line: #e4eaf1;
-  --os-line-strong: #c9d4e1;
-  --os-blue-50: #eef4fe;
-  --os-accent: #2866cc;
+  --os-bg-soft: #f7f7f8;
+  --os-text: #18181d;
+  --os-text-2: #3a3a42;
+  --os-text-3: #52525b;
+  --os-muted: #686871;
+  --os-line: #ebebee;
+  --os-line-strong: #d5d5db;
+  --os-brand-50: #fff0f1;
+  --os-accent: #ec0016;
   --os-on-accent: #ffffff;
   --os-font: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --os-font-display: "Barlow", "Public Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* Dawn pocita vsechny barvy z techhle promennych. */
   --color-background: 255, 255, 255;
-  --color-foreground: 28, 39, 51;
-  --color-base-text: 28, 39, 51;
+  --color-foreground: 24, 24, 29;
+  --color-base-text: 24, 24, 29;
   --color-base-background-1: 255, 255, 255;
-  --color-base-background-2: 245, 248, 252;
-  --color-shadow: 18, 38, 70;
+  --color-base-background-2: 247, 247, 248;
+  --color-shadow: 20, 20, 28;
   --page-width: 1240px;
 }
 
@@ -42,17 +42,17 @@
 .gradient {
   --color-background: 255, 255, 255;
   --gradient-background: #ffffff;
-  --color-foreground: 28, 39, 51;
-  --color-background-contrast: 201, 212, 225;
-  --color-shadow: 18, 38, 70;
-  --color-button: 40, 102, 204;
+  --color-foreground: 24, 24, 29;
+  --color-background-contrast: 213, 213, 219;
+  --color-shadow: 20, 20, 28;
+  --color-button: 236, 0, 22;
   --color-button-text: 255, 255, 255;
   --color-secondary-button: 255, 255, 255;
-  --color-secondary-button-text: 28, 39, 51;
-  --color-link: 40, 102, 204;
-  --color-badge-foreground: 28, 39, 51;
-  --color-badge-background: 238, 244, 254;
-  --color-badge-border: 201, 212, 225;
+  --color-secondary-button-text: 24, 24, 29;
+  --color-link: 236, 0, 22;
+  --color-badge-foreground: 24, 24, 29;
+  --color-badge-background: 255, 240, 241;
+  --color-badge-border: 213, 213, 219;
   --payment-terms-background-color: rgb(255, 255, 255);
 }
 
