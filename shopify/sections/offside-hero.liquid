@@ -14,6 +14,10 @@
   style="
     --os-accent: {% render 'os-akcent', akcent: section.settings.accent %};
     --os-on-accent: {{ section.settings.accent_text }};
+    --os-h1-meritko: {{ section.settings.heading_size | default: 100 | divided_by: 100.0 }};
+    --os-lead-velikost: {{ section.settings.text_size | default: 20 }}px;
+    --os-btn-vyska: {{ section.settings.button_height | default: 64 }}px;
+    --os-btn-pismo: {{ section.settings.button_text_size | default: 20 }}px;
   "
 >
   {%- comment -%}
@@ -222,6 +226,52 @@
       "type": "url",
       "id": "button_2_link",
       "label": "Druhé tlačítko — odkaz"
+    },
+    {
+      "type": "header",
+      "content": "Velikosti",
+      "info": "Platí pro rozložení Na střed."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Velikost nadpisu",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Velikost textu pod nadpisem",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_height",
+      "min": 40,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Výška tlačítek",
+      "info": "Šířka tlačítka roste s výškou.",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Velikost textu v tlačítkách",
+      "default": 20
     },
     {
       "type": "header",

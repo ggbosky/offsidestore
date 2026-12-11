@@ -447,7 +447,9 @@
 }
 
 .os-hero--stred .os-hero__h1 {
-  font-size: clamp(3.4rem, 15vw, 10rem);
+  /* --os-h1-meritko a dalsi promenne nize nastavuje sekce Hero
+     (posuvniky "Velikosti" v editoru motivu). */
+  font-size: calc(clamp(3.4rem, 15vw, 10rem) * var(--os-h1-meritko, 1));
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -458,7 +460,7 @@
   margin-left: auto;
   margin-right: auto;
   max-width: 34rem;
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-size: var(--os-lead-velikost, clamp(1.0625rem, 1.5vw, 1.3125rem));
 }
 
 .os-hero--stred .os__buttons {
@@ -467,10 +469,10 @@
 }
 
 .os-hero--stred .os__buttons .os__btn {
-  min-height: 64px;
-  padding-left: 40px;
-  padding-right: 40px;
-  font-size: 1.25rem;
+  min-height: var(--os-btn-vyska, 64px);
+  padding-left: calc(var(--os-btn-vyska, 64px) * 0.625);
+  padding-right: calc(var(--os-btn-vyska, 64px) * 0.625);
+  font-size: var(--os-btn-pismo, 1.25rem);
 }
 
 .os-hero--stred .os-hero__scrim {
