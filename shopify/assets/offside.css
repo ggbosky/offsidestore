@@ -467,10 +467,10 @@
 }
 
 .os-hero--stred .os__buttons .os__btn {
-  min-height: 56px;
-  padding-left: 30px;
-  padding-right: 30px;
-  font-size: 1.0625rem;
+  min-height: 64px;
+  padding-left: 40px;
+  padding-right: 40px;
+  font-size: 1.25rem;
 }
 
 .os-hero--stred .os-hero__scrim {
