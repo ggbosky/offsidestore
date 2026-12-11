@@ -404,7 +404,82 @@
   color: rgba(255, 255, 255, 0.84);
 }
 
-/* Cisla v bilem pruhu, ktery prekryva spodni hranu modre plochy. */
+/*
+  Varianta "na stred": velky nadpis uprostred fotky. Ztmaveni je tmavsi
+  uprostred pod textem a slabsi k okrajum, ze spodu prosvita cervena.
+*/
+
+.os-hero--stred .os-hero__inner {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  padding-top: 128px;
+  padding-bottom: 112px;
+}
+
+.os-hero--stred .os-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 72rem;
+}
+
+.os-hero--stred .os__stitek {
+  margin-bottom: 22px;
+  letter-spacing: 0.3em;
+}
+
+.os-hero--stred .os-hero__h1 {
+  font-size: clamp(3.6rem, 16vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.os-hero--stred .os__lead {
+  margin-top: 28px;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+}
+
+.os-hero--stred .os__buttons {
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.os-hero--stred .os__buttons .os__btn {
+  min-height: 56px;
+  padding-left: 30px;
+  padding-right: 30px;
+  font-size: 1.0625rem;
+}
+
+.os-hero--stred .os-hero__scrim {
+  background:
+    radial-gradient(80% 55% at 50% 100%, rgba(236, 0, 22, 0.3) 0%, transparent 70%),
+    radial-gradient(
+      70% 75% at 50% 50%,
+      rgba(14, 6, 8, var(--os-scrim, 0.8)) 0%,
+      rgba(14, 6, 8, calc(var(--os-scrim, 0.8) * 0.8)) 55%,
+      rgba(14, 6, 8, calc(var(--os-scrim, 0.8) * 0.6)) 100%
+    );
+}
+
+@media (min-width: 1024px) {
+  .os-hero--stred .os-hero__inner {
+    padding-top: 148px;
+    padding-bottom: 136px;
+  }
+}
+
+@media (max-width: 639px) {
+  .os-hero--stred .os__buttons {
+    width: 100%;
+  }
+}
+
+/* Cisla v bilem pruhu, ktery prekryva spodni hranu plochy. */
 
 .os-hero__stats {
   position: relative;

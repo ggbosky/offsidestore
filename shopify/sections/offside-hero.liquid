@@ -1,6 +1,7 @@
 {%- comment -%}
   OffsideStore — HERO
-  Fotka pres celou sekci, text vlevo. Vse se da menit v editoru motivu:
+  Fotka pres celou sekci, text na stred (velky) nebo vlevo podle volby
+  Rozlozeni textu. Vse se da menit v editoru motivu:
   nadpis po radcich, text, obe tlacitka, fotka, sila ztmaveni, vyska
   sekce i barva akcentu. Cisla dole jsou bloky, takze jdou pridavat,
   mazat a pretahovat.
@@ -9,7 +10,7 @@
 {{ 'offside.css' | asset_url | stylesheet_tag }}
 
 <section
-  class="os os-hero"
+  class="os os-hero os-hero--{{ section.settings.layout | default: 'stred' }}"
   style="
     --os-accent: {% render 'os-akcent', akcent: section.settings.accent %};
     --os-on-accent: {{ section.settings.accent_text }};
@@ -121,10 +122,20 @@
   "class": "offside-section",
   "settings": [
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Rozložení textu",
+      "options": [
+        { "value": "stred", "label": "Na střed, velký nadpis" },
+        { "value": "vlevo", "label": "Vlevo" }
+      ],
+      "default": "stred"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Štítek nad nadpisem",
-      "info": "Malý modrý text velkými písmeny. Prázdné = nezobrazí se.",
+      "info": "Malý text velkými písmeny. Prázdné = nezobrazí se.",
       "default": "Ručně splétané náramky"
     },
     {
