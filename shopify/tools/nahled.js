@@ -185,6 +185,23 @@ PRODUKTY.forEach(function (p) {
   VSECHNY_PRODUKTY[p.handle] = p;
 });
 
+// Naramek na miru s variantou pro kazdy pocet znaku 4-12 (cena vcetne
+// znaku navic). NA_MIRU=zadny simuluje obchod bez nej (zalozni priplatek).
+if (process.env.NA_MIRU !== "zadny") {
+  const varianty = [];
+  for (let n = 4; n <= 12; n += 1) {
+    varianty.push({ id: 3000 + n, title: String(n), price: 29000 + (n - 3) * 1200, available: true });
+  }
+  VSECHNY_PRODUKTY["zakladni-konfiguracni-naramek"] = {
+    id: 300,
+    handle: "zakladni-konfiguracni-naramek",
+    title: "Náramek na míru",
+    price: 29000,
+    variants: varianty,
+    first_available_variant: varianty[0],
+  };
+}
+
 /* ---------- Liquid ---------- */
 
 const engine = new Liquid({
@@ -390,6 +407,7 @@ const SABLONY = {
   "/kolekce": "collection",
   "/predprodej": "collection.predprodej",
   "/zasady": "policy",
+  "/pages/pribeh": "page.pribeh",
 };
 // Kazda zasada ma i svou adresu /policies/<handle>, jako v Shopify.
 ZASADY.forEach(function (z) {
@@ -467,7 +485,7 @@ async function stranka(cesta) {
     all_products: VSECHNY_PRODUKTY,
     collection: cesta === "/predprodej" ? KOLEKCE_PREDPRODEJ : cesta === "/kolekce" ? KOLEKCE : null,
     product: cesta === "/produkt" ? PRODUKTY[0] : null,
-    page: null,
+    page: cesta === "/pages/pribeh" ? { title: "Náš příběh", handle: "pribeh", url: "/pages/pribeh" } : null,
     policy: cesta === "/zasady" ? ZASADA : ZASADY.find(function (z) { return z.url === cesta && z.body; }) || null,
     cart: { item_count: 0 },
   };

@@ -7,8 +7,10 @@
    Naramky jsou univerzalni, takze se zadna velikost nevybira — do kosiku
    jde prvni dostupna varianta vybraneho produktu.
 
-   Znaky nad ramec zakladu se uctuji samostatnou polozkou "priplatek za
-   znak" v mnozstvi podle poctu znaku navic. Storefront cenu varianty
+   Delsi napis jde do kosiku jako jedna polozka: varianta produktu "naramek
+   na miru" pro dany pocet znaku (cena uz znaky navic obsahuje). Kdyz
+   takova varianta chybi, znaky nad ramec zakladu se uctuji samostatnou
+   polozkou "priplatek za znak" v mnozstvi podle poctu znaku navic. Storefront cenu varianty
    prepsat neumi, takze bez tohoto produktu cenu nad zaklad nelze vybrat
    — pak se znaky navic vubec nenabizeji, aby se soucet v konfiguratoru
    nerozesel s kosikem.
@@ -213,11 +215,45 @@
 
     /* ---------- Cena ---------- */
 
+    /**
+     * Varianta naramku na miru pro dany pocet znaku. Pocet se cte z prvniho
+     * cisla v nazvu varianty ("6", "6 znaků", "Počet znaků: 6" ...).
+     * Dostupna varianta ma prednost pred vyprodanou.
+     */
+    function variantaNaMiru(pocet) {
+      var shoda = null;
+      (data.naMiru || []).forEach(function (v) {
+        var m = String(v.nazev).match(/\d+/);
+        if (!m || Number(m[0]) !== pocet) return;
+        if (!shoda || (!shoda.skladem && v.skladem)) shoda = v;
+      });
+      return shoda;
+    }
+
     function spocitej() {
-      var navic = Math.max(0, pocetZnaku(stav.zkratka) - data.znakyVCene);
+      var pocet = pocetZnaku(stav.zkratka);
+      var navic = Math.max(0, pocet - data.znakyVCene);
+      var naMiru = navic > 0 ? variantaNaMiru(pocet) : null;
       var varianta = vybranaVarianta();
       var zaklad = varianta ? varianta.cena : 0;
-      return { navic: navic, zaklad: zaklad, celkem: zaklad + navic * data.cenaZnaku };
+      if (naMiru) {
+        // Rozpis: zaklad = cena klubu, zbytek do ceny varianty = znaky navic.
+        var zakladNaMiru = Math.min(zaklad || naMiru.cena, naMiru.cena);
+        return {
+          navic: navic,
+          zaklad: zakladNaMiru,
+          navicCastka: naMiru.cena - zakladNaMiru,
+          celkem: naMiru.cena,
+          naMiru: naMiru,
+        };
+      }
+      return {
+        navic: navic,
+        zaklad: zaklad,
+        navicCastka: navic * data.cenaZnaku,
+        celkem: zaklad + navic * data.cenaZnaku,
+        naMiru: null,
+      };
     }
 
     /* ---------- Prekresleni rozhrani ---------- */
@@ -242,10 +278,11 @@
       if (el.radekZnaku) {
         el.radekZnaku.hidden = cena.navic === 0;
         if (el.popisZnaku) {
-          el.popisZnaku.textContent =
-            "Znaky navíc (" + cena.navic + "× " + penize(data.cenaZnaku) + ")";
+          el.popisZnaku.textContent = cena.naMiru
+            ? "Znaky navíc (" + cena.navic + ")"
+            : "Znaky navíc (" + cena.navic + "× " + penize(data.cenaZnaku) + ")";
         }
-        if (el.cenaNavic) el.cenaNavic.textContent = "+" + penize(cena.navic * data.cenaZnaku);
+        if (el.cenaNavic) el.cenaNavic.textContent = "+" + penize(cena.navicCastka);
       }
 
       if (el.cenaZaklad) el.cenaZaklad.textContent = penize(cena.zaklad);
@@ -377,7 +414,7 @@
       // Pojistka: radeji nevlozit nic, nez vlozit levnejsi naramek, nez
       // jaky si zakaznik nakonfiguroval. Obsluze obchodu rovnou rekneme,
       // co chybi — ta hlaska je totiz jinak slepa ulicka.
-      if (cena.navic > 0 && !data.priplatekId) {
+      if (cena.navic > 0 && !cena.naMiru && !data.priplatekId) {
         if (el.stavText) {
           el.stavText.textContent = data.editorMotivu
             ? "Chybí produkt na příplatek za znak — založ ho v Produktech " +
@@ -393,14 +430,24 @@
         Zkratka: stav.zkratka,
         "Barva tkaničky": stav.barva,
       };
-      if (cena.navic > 0) {
+
+      // Delsi napis jako jedna polozka: varianta naramku na miru, klub
+      // se pripise do vlastnosti (polozka uz neni produkt klubu).
+      if (cena.naMiru) {
+        var jedna = { Klub: stav.klub };
+        Object.keys(vlastnosti).forEach(function (k) { jedna[k] = vlastnosti[k]; });
+        jedna["Počet znaků"] = String(pocetZnaku(stav.zkratka));
+        vlastnosti = jedna;
+      } else if (cena.navic > 0) {
         vlastnosti["Znaky navíc"] =
           cena.navic + "× " + penize(data.cenaZnaku) + " (účtováno samostatnou položkou)";
       }
 
-      var polozky = [{ id: varianta.id, quantity: 1, properties: vlastnosti }];
+      var polozky = [
+        { id: cena.naMiru ? cena.naMiru.id : varianta.id, quantity: 1, properties: vlastnosti },
+      ];
 
-      if (cena.navic > 0 && data.priplatekId) {
+      if (cena.navic > 0 && !cena.naMiru && data.priplatekId) {
         var patriK = stav.klub
           ? stav.klub + " — " + stav.zkratka
           : stav.zkratka;
@@ -449,7 +496,13 @@
 
             // Nejcastejsi zadrhel: priplatkovy produkt ma zapnute sledovani
             // skladu a nula kusu, takze ho kosik odmitne.
-            if (!data.priplatekSkladem && cena.navic > 0) {
+            if (cena.naMiru && !cena.naMiru.skladem) {
+              el.stavText.textContent = data.editorMotivu
+                ? "Košík odmítl náramek na míru — varianta pro " + pocetZnaku(stav.zkratka) +
+                  " znaků nemá kusy skladem. Vypni u produktu Sledovat množství." +
+                  (duvod ? " (" + duvod + ")" : "")
+                : "Tenhle nápis teď nejde objednat. Napiš nám, domluvíme se.";
+            } else if (!cena.naMiru && !data.priplatekSkladem && cena.navic > 0) {
               el.stavText.textContent = data.editorMotivu
                 ? "Košík odmítl příplatek za znak — produkt nemá kusy skladem. " +
                   "Vypni u něj Sledovat množství." + (duvod ? " (" + duvod + ")" : "")

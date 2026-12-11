@@ -623,3 +623,416 @@
 .os-stranka__obsah a {
   color: var(--os-accent);
 }
+
+/* ==========================================================================
+   Příběh — redakční stránka o značce (sections/offside-pribeh.liquid)
+   Velká typografie, skutečné fotky s popisky, tenké linky místo karet.
+   ========================================================================== */
+
+.os-pribeh {
+  padding: 56px 0 104px;
+}
+
+.os-pribeh__uvod {
+  padding-bottom: 44px;
+}
+
+.os-pribeh__nadpis {
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--os-font-display);
+  font-size: clamp(48px, 9vw, 124px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--os-text);
+}
+
+.os-pribeh__nadpis span {
+  display: block;
+}
+
+.os-pribeh__perex {
+  margin-top: 28px;
+  max-width: 30rem;
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.55;
+  color: var(--os-text-2);
+}
+
+.os-pribeh__perex p {
+  margin: 0;
+}
+
+@media (min-width: 990px) {
+  .os-pribeh__uvod {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    column-gap: 48px;
+    align-items: end;
+  }
+
+  .os-pribeh__uvod .os__stitek {
+    grid-column: 1 / -1;
+  }
+
+  .os-pribeh__perex {
+    margin-top: 0;
+    padding-bottom: 12px;
+  }
+}
+
+/* Fotky a popisky */
+
+.os-pribeh__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.os-pribeh .os-pribeh__hlavni {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.os-pribeh__hlavni-foto {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--os-radius-lg);
+  background: var(--os-bg-soft);
+}
+
+@media (min-width: 750px) {
+  .os-pribeh__hlavni-foto {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.os-pribeh__popisek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--os-muted);
+}
+
+.os-pribeh__popisek::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Rytmus mezi bloky */
+
+.os-pribeh__telo {
+  margin-top: clamp(72px, 10vw, 136px);
+}
+
+/* Vyssi specificita: .os__wrap ma margin: 0 auto a jinak by vyhral. */
+.os-pribeh .os-pribeh__telo > * + * {
+  margin-top: clamp(80px, 10vw, 144px);
+}
+
+/* Kapitola: číslo a nadpis vlevo, text vpravo */
+
+.os-pribeh__kapitola {
+  display: grid;
+  gap: 24px;
+}
+
+.os-pribeh__kapitola-hlava {
+  padding-top: 20px;
+  border-top: 2px solid var(--os-text);
+}
+
+.os-pribeh__cislo {
+  margin: 0 0 14px;
+  font-family: var(--os-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--os-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.os-pribeh__h2 {
+  margin: 0;
+  font-family: var(--os-font-display);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--os-text);
+}
+
+.os-pribeh__rte {
+  font-size: clamp(18px, 1.55vw, 21px);
+  line-height: 1.7;
+  color: var(--os-text-2);
+}
+
+.os-pribeh__rte > :first-child {
+  margin-top: 0;
+}
+
+.os-pribeh__rte p {
+  margin: 0 0 1.1em;
+}
+
+.os-pribeh__rte > p:first-child {
+  color: var(--os-text);
+}
+
+.os-pribeh__rte a {
+  color: var(--os-accent);
+  text-underline-offset: 3px;
+}
+
+.os-pribeh__kapitola-foto {
+  margin: 40px 0 0;
+}
+
+.os-pribeh__kapitola-foto > img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: var(--os-radius);
+}
+
+@media (min-width: 990px) {
+  .os-pribeh__kapitola {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .os-pribeh__kapitola-hlava {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: 120px;
+  }
+
+  .os-pribeh__kapitola-text {
+    grid-column: 6 / span 7;
+    padding-top: 20px;
+    border-top: 1px solid var(--os-line-strong);
+  }
+}
+
+/* Citát */
+
+.os-pribeh .os-pribeh__citat {
+  margin-bottom: 0;
+}
+
+.os-pribeh__citat-text {
+  position: relative;
+  margin: 0;
+  max-width: 19ch;
+  padding-top: 0.5em;
+  font-family: var(--os-font-display);
+  font-size: clamp(34px, 5.4vw, 76px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--os-text);
+}
+
+.os-pribeh__citat-text::before {
+  content: "„";
+  position: absolute;
+  top: -0.8em;
+  left: -0.04em;
+  font-size: 1.6em;
+  line-height: 1;
+  color: var(--os-accent);
+}
+
+.os-pribeh__citat-autor {
+  margin-top: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--os-muted);
+}
+
+@media (min-width: 990px) {
+  .os-pribeh__citat {
+    padding-left: calc((100% - 40px) / 12 + 20px);
+  }
+}
+
+/* Dvě fotky: vyšší vlevo, menší vpravo posazená níž */
+
+.os-pribeh__fotky {
+  display: grid;
+  gap: 32px;
+}
+
+.os-pribeh__fotka {
+  margin: 0;
+}
+
+.os-pribeh__fotka-ram {
+  overflow: hidden;
+  border-radius: var(--os-radius);
+  background: var(--os-bg-soft);
+}
+
+.os-pribeh__fotka--1 .os-pribeh__fotka-ram {
+  aspect-ratio: 4 / 5;
+}
+
+.os-pribeh__fotka--2 .os-pribeh__fotka-ram {
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 749px) {
+  .os-pribeh__fotka--2 {
+    width: 78%;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 750px) {
+  .os-pribeh__fotky {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+
+  .os-pribeh__fotka--2 {
+    margin-bottom: 12%;
+  }
+}
+
+/* Očíslovaný seznam */
+
+.os-pribeh__seznam {
+  display: grid;
+  gap: 28px;
+}
+
+.os-pribeh__body {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--os-line-strong);
+}
+
+.os-pribeh__body li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 22px 0;
+  border-top: 1px solid var(--os-line-strong);
+}
+
+.os-pribeh__bod-cislo {
+  padding-top: 4px;
+  font-family: var(--os-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--os-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.os-pribeh__bod-text {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: var(--os-text);
+}
+
+@media (min-width: 990px) {
+  .os-pribeh__seznam {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .os-pribeh__seznam > .os-pribeh__h2 {
+    grid-column: 1 / span 4;
+    padding-top: 20px;
+    border-top: 2px solid var(--os-text);
+  }
+
+  .os-pribeh__body {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* Závěr: tmavý panel, velký nadpis */
+
+.os-pribeh__zaver {
+  padding-top: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(48px, 7vw, 88px);
+  border-radius: 36px;
+  background: #141016;
+  color: #fff;
+}
+
+.os-pribeh__zaver.os__wrap {
+  max-width: calc(1240px - 40px);
+  padding-left: clamp(24px, 6vw, 80px);
+  padding-right: clamp(24px, 6vw, 80px);
+}
+
+@media (max-width: 1239px) {
+  .os-pribeh__zaver.os__wrap {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+.os-pribeh__zaver-nadpis {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--os-font-display);
+  font-size: clamp(40px, 6.4vw, 92px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.os-pribeh__zaver-text {
+  margin-top: 24px;
+  max-width: 34rem;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.os-pribeh__zaver-text p {
+  margin: 0;
+}
+
+.os-pribeh__tlacitka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.os-pribeh__zaver .os__btn--outline {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.os-pribeh__zaver .os__btn--outline:hover,
+.os-pribeh__zaver .os__btn--outline:focus-visible {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.os-pribeh__podpis {
+  margin: 44px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}

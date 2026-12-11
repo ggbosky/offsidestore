@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "main": {
+      "type": "offside-pribeh",
+      "settings": {
+        "eyebrow": "Náš příběh",
+        "heading_1": "Začalo to",
+        "heading_2": "prasklou tkaničkou.",
+        "lead": "<p>V šatně, mezi zápasy. A s otázkou, jestli se z ní nedá udělat něco, co si vezmeš i mimo stadion.</p>",
+        "show_hero_image": true,
+        "hero_caption": "Tkanička z brusle, kovová písmena, barva klubu.",
+        "accent": "#ec0016"
+      },
+      "blocks": {
+        "k1": {
+          "type": "kapitola",
+          "settings": {
+            "heading": "Mezi zápasy",
+            "text": "<p>OffsideStore vznikl mezi zápasy. Hráli jsme, jezdili na výjezdy a pořád nám chybělo něco, co má klubovou barvu, ale nevypadá jako suvenýr z fanshopu.</p><p>Dres si na rande nevezmeš. Šálu v červnu taky ne.</p>",
+            "show_image": false,
+            "caption": ""
+          }
+        },
+        "k2": {
+          "type": "kapitola",
+          "settings": {
+            "heading": "Z tkaničky náramek",
+            "text": "<p>Tak jsme vzali materiál, který v hokeji drží všechno pohromadě — tkaničku z brusle — a udělali z něj náramek.</p><p>Barva podle dresu, zkratka klubu vpletená do splétání, kovová koncovka, která vydrží.</p>",
+            "show_image": true,
+            "caption": "Zkratky klubů navlečené na tkaničkách."
+          }
+        },
+        "c1": {
+          "type": "citat",
+          "settings": {
+            "quote": "Chtěli jsme klubovou barvu, která nevypadá jako suvenýr z fanshopu.",
+            "author": "OffsideStore"
+          }
+        },
+        "k3": {
+          "type": "kapitola",
+          "settings": {
+            "heading": "Co pro nás znamená ofsajd",
+            "text": "<p>Naše značka je čára a dvě tečky: hráč za čárou a hráč, který je o kousek dál. Ofsajd je moment, kdy jsi na hraně — a přesně to nás baví.</p><p>Náramek, který nosíš do práce i na stadion, je taky trochu na hraně.</p>",
+            "show_image": false,
+            "caption": ""
+          }
+        },
+        "f1": {
+          "type": "fotky",
+          "settings": {
+            "caption_1": "Hotový náramek na puku.",
+            "caption_2": "Barvy ladíme podle aktuálních dresů."
+          }
+        },
+        "s1": {
+          "type": "seznam",
+          "settings": {
+            "heading": "Jak to děláme dnes",
+            "items": "Každý kus splétáme ručně, ne na stroji.\nTkaničky odebíráme od českého dodavatele a stříháme na míru.\nBarvy ladíme podle aktuálních dresů, ne podle stock palet.\nTermín odeslání potvrzujeme e-mailem podle velikosti objednávky."
+          }
+        },
+        "z1": {
+          "type": "zaver",
+          "settings": {
+            "heading": "Najdi svou barvu.",
+            "text": "<p>Vyber svůj klub, nebo si v konfigurátoru slož vlastní nápis.</p>",
+            "button_label": "Vybrat svůj klub",
+            "button_link": "shopify://collections/all",
+            "button_2_label": "Vytvořit vlastní",
+            "button_2_link": "/#os-konfigurator",
+            "signature": "— tým OffsideStore"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "c1",
+        "k3",
+        "f1",
+        "s1",
+        "z1"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

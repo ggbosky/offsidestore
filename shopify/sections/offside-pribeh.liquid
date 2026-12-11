@@ -1,0 +1,305 @@
+{%- comment -%}
+  OffsideStore — PŘÍBĚH
+
+  Redakční stránka o značce. Úvod (nadpis, perex, velká fotka) je
+  v nastavení sekce, zbytek jsou bloky, které jdou v editoru přidávat,
+  mazat a přetahovat:
+
+    kapitola  — číslo, nadpis vlevo, text vpravo, volitelně fotka
+    citat     — velký citát přes celou šířku
+    fotky     — dvojice fotek s popisky
+    seznam    — očíslovaný výčet (třeba „Jak to děláme“)
+    zaver     — závěrečný nadpis, text a tlačítka
+
+  Kapitoly se číslují samy podle pořadí. Když u kapitoly nebo dvojice
+  fotek fotku nevybereš, použije se jedna z fotek motivu, ať stránka
+  nikdy nezůstane prázdná. Vlastní fotka ji vždy nahradí.
+{%- endcomment -%}
+
+{%- capture akcent -%}{% render 'os-akcent', akcent: section.settings.accent %}{%- endcapture -%}
+{%- assign zalozni_fotky = 'os-banner.jpg,os-vznik.jpg,os-pribeh.jpg' | split: ',' -%}
+
+<section
+  class="os os-pribeh"
+  id="os-pribeh-{{ section.id }}"
+  style="--os-accent: {{ akcent }};"
+>
+  <header class="os__wrap os-pribeh__uvod">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="os__stitek">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="os-pribeh__nadpis">
+      {{- section.settings.heading_1 -}}
+      {%- if section.settings.heading_2 != blank %}
+        <span class="os__accent-text">{{ section.settings.heading_2 }}</span>
+      {%- endif -%}
+    </h1>
+    {%- if section.settings.lead != blank -%}
+      <div class="os-pribeh__perex">{{ section.settings.lead }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- if section.settings.show_hero_image -%}
+    <figure class="os__wrap os-pribeh__hlavni">
+      <div class="os-pribeh__hlavni-foto">
+        {%- if section.settings.hero_image != blank -%}
+          {{
+            section.settings.hero_image
+            | image_url: width: 2400
+            | image_tag:
+              class: 'os-pribeh__img',
+              sizes: '(min-width: 1240px) 1200px, 100vw',
+              widths: '800, 1200, 1800, 2400',
+              fetchpriority: 'high',
+              alt: section.settings.hero_image.alt
+          }}
+        {%- else -%}
+          <img
+            class="os-pribeh__img"
+            src="{{ 'os-hero.jpg' | asset_url }}"
+            alt=""
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+      </div>
+      {%- if section.settings.hero_caption != blank -%}
+        <figcaption class="os-pribeh__popisek">{{ section.settings.hero_caption }}</figcaption>
+      {%- endif -%}
+    </figure>
+  {%- endif -%}
+
+  <div class="os-pribeh__telo">
+    {%- assign cislo_kapitoly = 0 -%}
+    {%- assign fotka_index = 0 -%}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+
+        {%- when 'kapitola' -%}
+          {%- assign cislo_kapitoly = cislo_kapitoly | plus: 1 -%}
+          <article class="os__wrap os-pribeh__kapitola" {{ block.shopify_attributes }}>
+            <div class="os-pribeh__kapitola-hlava">
+              <p class="os-pribeh__cislo">{% if cislo_kapitoly < 10 %}0{% endif %}{{ cislo_kapitoly }}</p>
+              <h2 class="os-pribeh__h2">{{ block.settings.heading }}</h2>
+            </div>
+            <div class="os-pribeh__kapitola-text">
+              <div class="os-pribeh__rte">{{ block.settings.text }}</div>
+
+              {%- if block.settings.show_image -%}
+                <figure class="os-pribeh__kapitola-foto">
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1600
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'os-pribeh__img',
+                        sizes: '(min-width: 990px) 700px, 100vw',
+                        widths: '600, 900, 1200, 1600',
+                        alt: block.settings.image.alt
+                    }}
+                  {%- else -%}
+                    {%- assign i = fotka_index | modulo: zalozni_fotky.size -%}
+                    <img
+                      class="os-pribeh__img"
+                      src="{{ zalozni_fotky[i] | asset_url }}"
+                      alt=""
+                      loading="lazy"
+                      width="1200"
+                      height="900"
+                    >
+                    {%- assign fotka_index = fotka_index | plus: 1 -%}
+                  {%- endif -%}
+                  {%- if block.settings.caption != blank -%}
+                    <figcaption class="os-pribeh__popisek">{{ block.settings.caption }}</figcaption>
+                  {%- endif -%}
+                </figure>
+              {%- endif -%}
+            </div>
+          </article>
+
+        {%- when 'citat' -%}
+          <blockquote class="os__wrap os-pribeh__citat" {{ block.shopify_attributes }}>
+            <p class="os-pribeh__citat-text">{{ block.settings.quote }}</p>
+            {%- if block.settings.author != blank -%}
+              <footer class="os-pribeh__citat-autor">{{ block.settings.author }}</footer>
+            {%- endif -%}
+          </blockquote>
+
+        {%- when 'fotky' -%}
+          <div class="os__wrap os-pribeh__fotky" {{ block.shopify_attributes }}>
+            {%- for n in (1..2) -%}
+              {%- liquid
+                if n == 1
+                  assign obr = block.settings.image_1
+                  assign pop = block.settings.caption_1
+                else
+                  assign obr = block.settings.image_2
+                  assign pop = block.settings.caption_2
+                endif
+              -%}
+              <figure class="os-pribeh__fotka os-pribeh__fotka--{{ n }}">
+                <div class="os-pribeh__fotka-ram">
+                  {%- if obr != blank -%}
+                    {{
+                      obr
+                      | image_url: width: 1400
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'os-pribeh__img',
+                        sizes: '(min-width: 990px) 640px, 100vw',
+                        widths: '500, 800, 1100, 1400',
+                        alt: obr.alt
+                    }}
+                  {%- else -%}
+                    {%- assign i = fotka_index | modulo: zalozni_fotky.size -%}
+                    <img
+                      class="os-pribeh__img"
+                      src="{{ zalozni_fotky[i] | asset_url }}"
+                      alt=""
+                      loading="lazy"
+                      width="1200"
+                      height="1500"
+                    >
+                    {%- assign fotka_index = fotka_index | plus: 1 -%}
+                  {%- endif -%}
+                </div>
+                {%- if pop != blank -%}
+                  <figcaption class="os-pribeh__popisek">{{ pop }}</figcaption>
+                {%- endif -%}
+              </figure>
+            {%- endfor -%}
+          </div>
+
+        {%- when 'seznam' -%}
+          {%- assign radky = block.settings.items | newline_to_br | split: '<br />' -%}
+          <div class="os__wrap os-pribeh__seznam" {{ block.shopify_attributes }}>
+            <h2 class="os-pribeh__h2">{{ block.settings.heading }}</h2>
+            <ol class="os-pribeh__body">
+              {%- assign c = 0 -%}
+              {%- for radek in radky -%}
+                {%- assign text = radek | strip -%}
+                {%- if text != blank -%}
+                  {%- assign c = c | plus: 1 -%}
+                  <li>
+                    <span class="os-pribeh__bod-cislo">{% if c < 10 %}0{% endif %}{{ c }}</span>
+                    <span class="os-pribeh__bod-text">{{ text }}</span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ol>
+          </div>
+
+        {%- when 'zaver' -%}
+          <div class="os__wrap os-pribeh__zaver" {{ block.shopify_attributes }}>
+            <h2 class="os-pribeh__zaver-nadpis">{{ block.settings.heading }}</h2>
+            {%- if block.settings.text != blank -%}
+              <div class="os-pribeh__zaver-text">{{ block.settings.text }}</div>
+            {%- endif -%}
+            <div class="os-pribeh__tlacitka">
+              {%- if block.settings.button_label != blank -%}
+                <a class="os__btn os__btn--accent" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">
+                  {{ block.settings.button_label }}
+                  <span class="os__sipka" aria-hidden="true">&rarr;</span>
+                </a>
+              {%- endif -%}
+              {%- if block.settings.button_2_label != blank -%}
+                <a class="os__btn os__btn--outline" href="{{ block.settings.button_2_link | default: '/' }}">
+                  {{ block.settings.button_2_label }}
+                </a>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.signature != blank -%}
+              <p class="os-pribeh__podpis">{{ block.settings.signature }}</p>
+            {%- endif -%}
+          </div>
+
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Offside — Příběh",
+  "tag": "section",
+  "class": "os-section-pribeh",
+  "settings": [
+    { "type": "header", "content": "Úvod" },
+    { "type": "text", "id": "eyebrow", "label": "Štítek nad nadpisem", "default": "Náš příběh" },
+    { "type": "text", "id": "heading_1", "label": "Nadpis — první část", "default": "Začalo to" },
+    { "type": "text", "id": "heading_2", "label": "Nadpis — barevná část", "default": "prasklou tkaničkou." },
+    { "type": "richtext", "id": "lead", "label": "Perex", "default": "<p>V šatně, mezi zápasy. A s otázkou, jestli se z ní nedá udělat něco, co si vezmeš i mimo stadion.</p>" },
+    { "type": "checkbox", "id": "show_hero_image", "label": "Zobrazit velkou fotku", "default": true },
+    { "type": "image_picker", "id": "hero_image", "label": "Velká fotka", "info": "Na šířku, ideálně 2400 px. Bez výběru se použije úvodní fotka motivu." },
+    { "type": "text", "id": "hero_caption", "label": "Popisek pod fotkou" },
+    { "type": "header", "content": "Barva" },
+    { "type": "color", "id": "accent", "label": "Akcentní barva", "default": "#ec0016" }
+  ],
+  "blocks": [
+    {
+      "type": "kapitola",
+      "name": "Kapitola",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Nadpis", "default": "Nadpis kapitoly" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sem napiš, co se stalo. Krátké odstavce se čtou nejlíp.</p>" },
+        { "type": "checkbox", "id": "show_image", "label": "Zobrazit fotku", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Fotka", "info": "Bez výběru se použije jedna z fotek motivu." },
+        { "type": "text", "id": "caption", "label": "Popisek fotky" }
+      ]
+    },
+    {
+      "type": "citat",
+      "name": "Citát",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Citát", "default": "Sem patří jedna silná věta." },
+        { "type": "text", "id": "author", "label": "Kdo to řekl" }
+      ]
+    },
+    {
+      "type": "fotky",
+      "name": "Dvě fotky",
+      "settings": [
+        { "type": "image_picker", "id": "image_1", "label": "Fotka vlevo", "info": "Na výšku (4:5). Bez výběru se použije fotka motivu." },
+        { "type": "text", "id": "caption_1", "label": "Popisek vlevo" },
+        { "type": "image_picker", "id": "image_2", "label": "Fotka vpravo", "info": "Čtverec. Bez výběru se použije fotka motivu." },
+        { "type": "text", "id": "caption_2", "label": "Popisek vpravo" }
+      ]
+    },
+    {
+      "type": "seznam",
+      "name": "Očíslovaný seznam",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Nadpis", "default": "Jak to děláme" },
+        { "type": "textarea", "id": "items", "label": "Body", "info": "Každý bod na samostatný řádek.", "default": "První bod\nDruhý bod\nTřetí bod" }
+      ]
+    },
+    {
+      "type": "zaver",
+      "name": "Závěr s tlačítky",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Nadpis", "default": "Najdi svou barvu." },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Tlačítko 1 — text", "default": "Vybrat svůj klub" },
+        { "type": "url", "id": "button_link", "label": "Tlačítko 1 — odkaz" },
+        { "type": "text", "id": "button_2_label", "label": "Tlačítko 2 — text" },
+        { "type": "url", "id": "button_2_link", "label": "Tlačítko 2 — odkaz" },
+        { "type": "text", "id": "signature", "label": "Podpis", "info": "Např. — tým OffsideStore" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offside — Příběh",
+      "blocks": [
+        { "type": "kapitola" },
+        { "type": "citat" },
+        { "type": "zaver" }
+      ]
+    }
+  ]
+}
+{% endschema %}

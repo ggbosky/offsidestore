@@ -108,6 +108,44 @@ if (!layout.includes("offside-global.css")) {
   console.log("theme.liquid: styly uz pripojeny");
 }
 
+/* ---------- 4b. Prihlaseni v kosiku jen na prani ---------- */
+
+/*
+ * Dawn v prazdnem kosiku a v supliku kosiku nabizi "Mate ucet? Prihlaste
+ * se". Obchod ucty zatim nepouziva, tak to schovame za prepinac v
+ * Nastaveni motivu -> OffsideStore (vychozi vypnuto). Zapnout jde kdykoliv
+ * pozdeji bez zasahu do kodu.
+ */
+const podminkaUctu = "{%- if shop.customer_accounts_enabled and customer == null -%}";
+const novaPodminka =
+  "{%- if settings.os_prihlaseni_v_kosiku and shop.customer_accounts_enabled and customer == null -%}";
+for (const soubor of ["sections/main-cart-items.liquid", "snippets/cart-drawer.liquid"]) {
+  const p = path.join(DAWN, soubor);
+  let t = fs.readFileSync(p, "utf8");
+  if (t.includes(novaPodminka)) continue;
+  if (!t.includes(podminkaUctu)) throw new Error(soubor + ": nenasel jsem blok s prihlasenim");
+  fs.writeFileSync(p, t.split(podminkaUctu).join(novaPodminka));
+}
+
+const ssPath = path.join(DAWN, "config", "settings_schema.json");
+const ss = JSON.parse(fs.readFileSync(ssPath, "utf8"));
+if (!ss.some((g) => g.name === "OffsideStore")) {
+  ss.push({
+    name: "OffsideStore",
+    settings: [
+      {
+        type: "checkbox",
+        id: "os_prihlaseni_v_kosiku",
+        label: "Nabízet v košíku přihlášení k účtu",
+        info: "Text „Máte účet? Přihlaste se“. Odkaz na přihlášení v pokladně se vypíná v Nastavení → Zákaznické účty.",
+        default: false,
+      },
+    ],
+  });
+  fs.writeFileSync(ssPath, JSON.stringify(ss, null, 2) + "\n");
+}
+console.log("kosik: prihlaseni schovane (Nastaveni motivu -> OffsideStore)");
+
 /* ---------- 5. Svetla paleta motivu ---------- */
 
 const sdPath = path.join(DAWN, "config", "settings_data.json");

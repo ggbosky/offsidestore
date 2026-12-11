@@ -56,6 +56,18 @@
 
 {%- assign cena_znaku = priplatek.price | default: section.settings.char_price -%}
 
+{%- comment -%}
+  Naramek na miru: produkt s variantou pro kazdy pocet znaku (napr.
+  moznost "Pocet znaku" s hodnotami 4, 5, 6 ... a cenou vcetne znaku
+  navic). Kdyz pro dany pocet znaku varianta existuje, jde do kosiku jedna
+  polozka se spravnou cenou a klub, napis a barva se k ni pripisou. Kdyz
+  ne, plati puvodni zpusob s priplatkovym produktem.
+{%- endcomment -%}
+{%- assign na_miru = section.settings.custom_product -%}
+{%- if na_miru == blank and section.settings.custom_handle != blank -%}
+  {%- assign na_miru = all_products[section.settings.custom_handle] -%}
+{%- endif -%}
+
 {%- assign prvni = kolekce.products.first -%}
 {%- assign zakladni_cena = prvni.price | default: 29000 -%}
 
@@ -308,6 +320,14 @@
               }{%- unless forloop.last -%},{%- endunless -%}
             {%- endfor -%}
           ],
+          "naMiru": [
+            {%- if na_miru != blank -%}
+              {%- for v in na_miru.variants -%}
+                { "id": {{ v.id }}, "nazev": {{ v.title | json }}, "cena": {{ v.price }}, "skladem": {{ v.available }} }
+                {%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          ],
           "priplatekId": {% if varianta_priplatku %}{{ varianta_priplatku.id }}{% else %}null{% endif %},
           "priplatekHandle": {{ section.settings.addon_handle | default: 'priplatek-za-znak' | json }},
           "priplatekSkladem": {% if priplatek_skladem %}true{% else %}false{% endif %},
@@ -364,6 +384,30 @@
       "step": 1,
       "label": "Kolik klubů nabídnout",
       "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Delší nápis jako jedna položka"
+    },
+    {
+      "type": "paragraph",
+      "content": "Produkt s variantou pro každý počet znaků (možnost Počet znaků: 4, 5, 6 … s cenou včetně znaků navíc). Pro delší nápis se pak do košíku vloží jediná položka. Když varianta pro daný počet chybí, použije se příplatek níž."
+    },
+    {
+      "type": "product",
+      "id": "custom_product",
+      "label": "Náramek na míru"
+    },
+    {
+      "type": "text",
+      "id": "custom_handle",
+      "label": "Handle náramku na míru",
+      "default": "zakladni-konfiguracni-naramek",
+      "info": "Použije se, když produkt není vybraný výše."
+    },
+    {
+      "type": "header",
+      "content": "Záložní příplatek"
     },
     {
       "type": "product",
