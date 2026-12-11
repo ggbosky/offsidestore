@@ -168,7 +168,10 @@ for (const klic of Object.keys(preset.color_schemes)) {
     svetle,
   );
 }
-preset.page_width = 1240;
+// Dawn bere sirku jen po stovkach (1000-1600). Neplatna hodnota (treba
+// 1240) zneplatni cele settings_data a editor pak hlasi chybejici barevna
+// schemata. Nase sekce si sirku 1240 px drzi vlastnim CSS.
+preset.page_width = 1200;
 preset.buttons_radius = 40;
 preset.buttons_border_thickness = 0;
 preset.card_color_scheme = preset.card_color_scheme || "scheme-1";
@@ -178,6 +181,28 @@ preset.card_color_scheme = preset.card_color_scheme || "scheme-1";
 // Zapiseme proto do "current" celou kopii predvolby, tak jak to Shopify
 // samo ulozi po prvnim ulozeni v editoru.
 sd.current = JSON.parse(JSON.stringify(preset));
+
+// Kontrola: kazda hodnota typu range/select musi projit pravidly schematu,
+// jinak Shopify potichu zahodi cele nastaveni motivu.
+{
+  const schema = JSON.parse(fs.readFileSync(path.join(DAWN, "config", "settings_schema.json"), "utf8"));
+  const defs = {};
+  for (const g of schema) for (const st of g.settings || []) if (st.id) defs[st.id] = st;
+  const vychozi = JSON.parse(fs.readFileSync(path.join(DAWN, "config", "settings_data.json"), "utf8"));
+  const puvodni = typeof vychozi.current === "string" ? vychozi.presets[vychozi.current] : vychozi.current;
+  for (const [klic, hodnota] of Object.entries(sd.current)) {
+    const d = defs[klic];
+    if (!d || hodnota === puvodni[klic]) continue; // hodnoty z cisté Dawn nechavame
+    if (d.type === "range") {
+      const krok = d.step || 1;
+      const ok = hodnota >= d.min && hodnota <= d.max && Number.isInteger(Math.round(((hodnota - d.min) / krok) * 1e6) / 1e6);
+      if (!ok) throw new Error(`settings_data: ${klic}=${hodnota} neprojde rozsahem ${d.min}-${d.max} po ${krok}`);
+    }
+    if (d.type === "select" && !d.options.some((o) => o.value === hodnota)) {
+      throw new Error(`settings_data: ${klic}=${hodnota} neni mezi moznostmi`);
+    }
+  }
+}
 fs.writeFileSync(sdPath, JSON.stringify(sd, null, 2) + "\n");
 console.log("paleta: " + Object.keys(preset.color_schemes).length + " schemat na svetlou");
 
