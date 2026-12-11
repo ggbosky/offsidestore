@@ -45,9 +45,14 @@ function obrazek(cesta) {
   };
 }
 
+// Fotky naramku pro nahled jsou jen lokalne (shopify/nahled-fotky/ je
+// v .gitignore). Kde chybi, ukazou se produkty bez fotky, tedy tak, jak
+// je motiv vykresli v obchode, dokud se k produktu fotka nenahraje.
+const MAME_FOTKY = fs.existsSync(path.join(ROOT, "nahled-fotky"));
+
 function produkt(i) {
   const [handle, title, abbr, from, to, ink] = KLUBY[i];
-  const img = obrazek("/nahled-fotky/p" + ((i % 8) + 1) + ".jpg");
+  const img = MAME_FOTKY ? obrazek("/nahled-fotky/p" + ((i % 8) + 1) + ".jpg") : null;
   const varianta = {
     id: 1000 + i,
     title: "Default Title",
@@ -70,7 +75,7 @@ function produkt(i) {
       "<ul><li>Originální hokejová tkanička</li><li>Ražená kovová písmena</li>" +
       "<li>Ruční kompletace v Česku</li></ul>",
     featured_image: img,
-    images: [img],
+    images: img ? [img] : [],
     variants: [varianta],
     selected_or_first_available_variant: varianta,
     first_available_variant: varianta,
