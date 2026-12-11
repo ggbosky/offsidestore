@@ -4,44 +4,60 @@
    s puvodnim motivem. Barvu akcentu nastavuje kazda sekce inline podle
    nastaveni v editoru motivu.
 
-   Svetly styl: bile pozadi, modry prechod v heru, zakulacene karty
+   Svetly styl: bile pozadi, fotka pres celou sirku v heru, zakulacene karty
    s jemnym stinem, oble tlacitka a male stitky velkymi pismeny nad
-   nadpisy. Nadpisy v Barlow, text v Public Sans (oba v assets, nic se
+   nadpisy. Nadpisy v Archivo, text v Public Sans (oba v assets, nic se
    nestahuje z Googlu).
    ========================================================================== */
 
 /* ---------- Pisma ---------- */
 
 @font-face {
-  font-family: "Barlow";
+  font-family: "Archivo";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("os-barlow-latin-ext-600.woff2") format("woff2");
+  src: url("os-archivo-latin-ext-600.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Barlow";
+  font-family: "Archivo";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("os-barlow-latin-600.woff2") format("woff2");
+  src: url("os-archivo-latin-600.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Barlow";
+  font-family: "Archivo";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("os-barlow-latin-ext-700.woff2") format("woff2");
+  src: url("os-archivo-latin-ext-700.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Barlow";
+  font-family: "Archivo";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("os-barlow-latin-700.woff2") format("woff2");
+  src: url("os-archivo-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("os-archivo-latin-ext-800.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("os-archivo-latin-800.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -118,7 +134,7 @@
   --os-shadow-lg: 0 2px 6px rgba(20, 20, 28, 0.05), 0 24px 56px -16px rgba(20, 20, 28, 0.22);
 
   --os-font: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --os-font-display: "Barlow", "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --os-font-display: "Archivo", "Public Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 .os {
@@ -430,9 +446,10 @@
 }
 
 .os-hero--stred .os-hero__h1 {
-  font-size: clamp(3.6rem, 16vw, 10.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-size: clamp(3.4rem, 15vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 .os-hero--stred .os__lead {
